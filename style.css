@@ -77,6 +77,7 @@ html, body { height: 100%; background: #0b0b0b; color: #fff; font-family: 'Be Vi
 
 /* minutes counter */
 .count { font-variant-numeric: tabular-nums; }
+.huge.count { font-size: clamp(44px, 16vw, 84px); white-space: nowrap; }
 
 /* genre bars */
 .genres { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }

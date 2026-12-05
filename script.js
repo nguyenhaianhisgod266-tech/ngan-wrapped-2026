@@ -45,7 +45,7 @@ const SLIDES = [
            <div class="sq" style="width:90px;height:90px;background:#3ee6c1;bottom:150px;right:30px;border-radius:18px"></div>`,
     html: () => `
       <div class="kicker r">WRAPPED · 2026</div>
-      <div class="big r" style="margin-top:12px">${esc(DATA.name)} ơi,<br>năm 2026 của bạn<br>đã được gói lại 🎁</div>
+      <div class="big r" style="margin-top:12px">${esc(DATA.name)} ơi, năm 2026 của bạn đã được gói lại 🎁</div>
       <div class="small r" style="margin-top:14px">Bật âm thanh lên để trọn vẹn nhé 🔊</div>
       <button class="cta r" id="start">Mở quà thôi</button>`,
   },

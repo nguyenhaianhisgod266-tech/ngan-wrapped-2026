@@ -1,0 +1,111 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: #0b0b0b; color: #fff; font-family: 'Be Vietnam Pro', system-ui, sans-serif; overflow: hidden; }
+
+#app {
+  position: relative;
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #121212;
+  user-select: none;
+}
+@media (min-width: 700px) {
+  #app { height: min(92dvh, 900px); margin-top: 4dvh; border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.6); width: calc(min(92dvh, 900px) * 9 / 16); }
+}
+
+/* progress bars */
+.bars { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 20; }
+.bar { flex: 1; height: 3px; background: rgba(255,255,255,.3); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #fff; }
+.bar.done i { width: 100%; }
+.bar.active i { animation: fill var(--dur, 6s) linear forwards; }
+.paused .bar.active i { animation-play-state: paused; }
+@keyframes fill { to { width: 100%; } }
+
+.mute { position: absolute; top: 26px; right: 14px; z-index: 30; background: rgba(0,0,0,.25); border: 0; color: #fff; font-size: 18px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
+
+.tap { position: absolute; top: 60px; bottom: 0; z-index: 10; cursor: pointer; }
+.tap-left { left: 0; width: 30%; }
+.tap-right { right: 0; width: 70%; }
+
+.stage { position: absolute; inset: 0; }
+.slide {
+  position: absolute; inset: 0; padding: 80px 28px 40px;
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden;
+}
+.slide > * { position: relative; z-index: 2; }
+.slide > .deco { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+/* shapes in background */
+.blob { position: absolute; border-radius: 50%; filter: blur(2px); z-index: 1; animation: float 8s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(20px,-30px) rotate(25deg); } }
+.ring { position: absolute; border-radius: 50%; border: 18px solid; z-index: 1; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sq { position: absolute; z-index: 1; animation: spin 24s linear infinite; }
+
+/* text */
+.kicker { font-size: 15px; font-weight: 600; opacity: .85; letter-spacing: .02em; }
+.big { font-size: clamp(34px, 11vw, 54px); font-weight: 900; line-height: 1.02; letter-spacing: -.02em; }
+.huge { font-size: clamp(64px, 26vw, 130px); font-weight: 900; line-height: .9; letter-spacing: -.04em; }
+.mid { font-size: clamp(20px, 6vw, 28px); font-weight: 800; line-height: 1.15; }
+.small { font-size: 15px; line-height: 1.5; opacity: .9; }
+.gap { height: 18px; }
+
+/* reveal animation */
+.r { opacity: 0; transform: translateY(26px); }
+.slide.in .r { animation: up .7s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes up { to { opacity: 1; transform: none; } }
+.pop { opacity: 0; transform: scale(.4); }
+.slide.in .pop { animation: pop .8s cubic-bezier(.3,1.6,.5,1) .3s forwards; }
+@keyframes pop { to { opacity: 1; transform: none; } }
+
+/* intro */
+.cta { margin-top: 28px; align-self: flex-start; background: #fff; color: #111; border: 0; padding: 14px 26px; border-radius: 999px; font: 800 16px 'Be Vietnam Pro', sans-serif; cursor: pointer; position: relative; z-index: 15; }
+.cta:active { transform: scale(.96); }
+
+/* list (top 5) */
+.list { list-style: none; margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+.list li { display: flex; align-items: center; gap: 14px; opacity: 0; transform: translateX(-30px); }
+.slide.in .list li { animation: slideIn .55s cubic-bezier(.2,.8,.2,1) forwards; }
+.list li .n { font-size: 30px; font-weight: 900; width: 34px; }
+.list li .cover { width: 54px; height: 54px; border-radius: 6px; display: grid; place-items: center; font-size: 28px; flex: none; }
+.list li .t { font-weight: 800; font-size: 17px; line-height: 1.2; }
+.list li .s { font-size: 13px; opacity: .75; }
+@keyframes slideIn { to { opacity: 1; transform: none; } }
+
+/* minutes counter */
+.count { font-variant-numeric: tabular-nums; }
+
+/* genre bars */
+.genres { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.genre .lbl { display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; margin-bottom: 4px; }
+.genre .track { height: 12px; background: rgba(0,0,0,.2); border-radius: 12px; overflow: hidden; }
+.genre .track i { display: block; height: 100%; width: 0; border-radius: 12px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+
+/* personality card */
+.ptype { margin-top: 18px; padding: 22px; border-radius: 18px; background: rgba(0,0,0,.25); backdrop-filter: blur(4px); }
+.ptype .code { font-size: 54px; font-weight: 900; letter-spacing: .05em; }
+
+/* wish letter */
+.letter { font-size: 17px; line-height: 1.6; white-space: pre-line; }
+
+/* summary card */
+.card {
+  background: linear-gradient(160deg, #ff4fa3, #8a2be2 60%, #2a1a6e);
+  border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+.card .head { display: flex; align-items: center; gap: 14px; }
+.card .avatar { width: 76px; height: 76px; border-radius: 12px; background: #ffd23f; display: grid; place-items: center; font-size: 40px; flex: none; overflow: hidden; }
+.card .avatar img { width: 100%; height: 100%; object-fit: cover; }
+.card .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.card h4 { font-size: 12px; opacity: .8; font-weight: 600; margin-bottom: 6px; }
+.card ol { list-style: none; font-size: 13px; font-weight: 800; line-height: 1.6; }
+.card .stat { font-size: 26px; font-weight: 900; }
+.card .foot { margin-top: 16px; font-size: 12px; font-weight: 800; letter-spacing: .1em; opacity: .9; }
+.row-btns { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.row-btns .cta { margin-top: 0; }
+.ghost { background: transparent !important; color: #fff !important; border: 2px solid #fff !important; }
+
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; width: 100%; height: 100%; }

@@ -4,13 +4,8 @@
 const DATA = {
   name: 'Ngân Millo',
   shortName: 'Ngân',
-  age: null,             // ví dụ 20 → slide "Đoán tuổi" sẽ hỏi tuổi thật. Để null = đáp án "Mãi mãi 18"
-  avatar: '',            // ví dụ 'ngan.jpg' (bỏ ảnh vào cùng thư mục). Để trống = 🎂
-  from: 'Hải Anh',       // người gửi
-  fromAvatar: '',        // ảnh người gửi (tùy chọn). Để trống = 🎁
-
-  // Intro Track: "bài" đầu tiên của năm
-  introTrack: { emoji: '🎆', title: 'Pháo hoa đêm Giao thừa', sub: 'Phát lúc 00:00 · 01/01/2026' },
+  age: 26,
+  from: 'Hải Anh',
 
   minutes: 525600,
 
@@ -21,50 +16,66 @@ const DATA = {
     { title: 'Ngủ thêm 5 phút nữa thôi', plays: 300, first: '02/01' },
   ],
 
-  // Top 5 Genres (chạm để nghe "signature sound")
-  genres: ['Dễ thương', 'Hài hước', 'Ăn uống', 'Ngủ nướng', 'Selfie'],
+  trips: [
+    { img: 'lyson.jpg', place: 'Lý Sơn', tag: 'Chuyến đi 01',
+      text: 'Trời xanh, nước trong, nắng gắt. Một tấm ảnh không cần chỉnh màu.' },
+    { img: 'hoian.jpg', place: 'Hội An', tag: 'Chuyến đi 02',
+      text: 'Hoa giấy, xe đạp, váy xanh. Một góc phố cũ vừa khéo thành bìa album.' },
+    { img: 'singapore.jpg', place: 'Singapore', tag: 'Chuyến đi 03 · Live',
+      sub: 'The Weeknd, live.',
+      text: 'Một sân vận động, mấy chục nghìn người, và em ở đó nghe tận tai những bài đã nghe cả năm.' },
+  ],
 
-  // Sound Status: 1 trong 6
-  soundStatus: {
-    me: 'Đang yêu… đời',
-    desc: 'Bạn thả tim cho mọi thứ: bài hát mới, quán mới, và cả những ngày bình thường nhất.',
-    all: ['Độc thân vui vẻ', 'Yêu xa', 'Tam giác tình yêu', 'Mới quen', 'Đang yêu… đời', 'Chung thủy'],
-  },
+  card: { photo: 'hoian.jpg', topFan: 'Hải Anh', rank: '#1' },
 
-  // Listening Place
-  listeningPlace: {
-    place: 'một quán cà phê nhỏ lúc 4 giờ chiều',
-    desc: 'nắng xiên qua cửa kính, ly trà sữa còn nửa, và ai đó vừa kể chuyện làm bạn cười sặc.',
-    moods: ['Chill', 'Ngọt ngào', 'Ồn ào dễ thương', 'Tràn năng lượng'],
-  },
-
-  // Audio Twin
-  twin: { distance: '1 tin nhắn', shared: 'Cùng mê đồ ngọt và cười to quá mức cần thiết' },
-
-  // Top Artist Trading Card
-  card: { topFan: '100%', hours: '8.760', fans: '#1', why: 'Vì không ai làm năm 2026 vui bằng bạn.' },
-
-  // Time Machine
   timeMachine: [
     { year: 2024, word: 'Dễ thương' },
     { year: 2025, word: 'Dễ thương hơn' },
-    { year: 2026, word: 'Dễ thương nhất (chính thức)' },
+    { year: 2026, word: 'Dễ thương nhất' },
   ],
 
-  wish: `Chúc Ngân tuổi mới
-luôn xinh đẹp, rạng rỡ và thật nhiều sức khỏe,
-học gì cũng giỏi, làm gì cũng suôn,
-gặp toàn người tốt, ăn gì cũng ngon mà không lo tăng cân 😆
+  wish: `Tuổi 26, chúc em luôn khỏe mạnh, bình yên
+và vững vàng với những gì mình chọn.
 
-Mong playlist năm nay của bạn
-toàn bài vui, không có bài nào buồn.
+Mong công việc thuận lợi,
+những chuyến đi tiếp theo còn đẹp hơn năm nay,
+và ngày nào cũng có lý do để cười.
 
-Happy Birthday! 🎂💖`,
+Sinh nhật vui vẻ nhé.`,
+
+  question: {
+    lead: 'Anh có một chuyện hơi tò mò muốn hỏi em.',
+    ask: 'Nếu anh muốn tìm hiểu em nhiều hơn, không chỉ đơn thuần là bạn bè, thì em có sẵn lòng cho anh một cơ hội không?',
+    choices: [
+      { id: 'yes', label: 'Có, em sẵn lòng', reply: 'Cảm ơn em. Anh sẽ trân trọng cơ hội này.' },
+      { id: 'wait', label: 'Cho em thêm thời gian nhé', reply: 'Không vội đâu. Em cứ thong thả, anh vẫn ở đây.' },
+      { id: 'friend', label: 'Mình cứ là bạn tốt nhé', reply: 'Anh hiểu, và cảm ơn em đã trả lời thật lòng. Mình vẫn là bạn tốt như trước nhé.' },
+    ],
+  },
+};
+
+// Câu trả lời được gửi về app ntfy (đăng ký đúng tên topic này trong app ntfy để nhận thông báo)
+const NOTIFY_TOPIC = 'ngan-wr26-8e8004adac1fa2c139ec';
+
+// Mỗi slide một bài (Spotify), at = giây bắt đầu đoạn hay nhất (điệp khúc).
+// Đã đăng nhập Spotify trên trình duyệt: phát cả bài, tự tua tới `at`. Chưa đăng nhập: Spotify chỉ cho nghe preview 30 giây (không tua được).
+const SONG = {
+  tayto:   { uri: 'spotify:track:41aMYNen9G7uUbqLfV65cF', at: 138 }, // Tay To – Rapital, RPT MCK, Phongkhin
+  dltad:   { uri: 'spotify:track:31VNCmwspR7nVJ6kruUuJt', at: 59 }, // Đừng Làm Trái Tim Anh Đau – Sơn Tùng M-TP
+  hddba:   { uri: 'spotify:track:6qDzk36tXJDLqHCSlmb885', at: 55 }, // hãy đến đây bên anh trong một chiều mùa thu – Dangrangto, DONAL
+  ddce:    { uri: 'spotify:track:2HEd2fkMbbIclpv8pYvWW0', at: 103 }, // để dành cho em – Dangrangto, DONAL
+  die:     { uri: 'spotify:track:2LBqCSwhJGcFQeTHMVGwy3', at: 85 }, // Die For You – The Weeknd
+  blind:   { uri: 'spotify:track:0VjIjW4GlUZAMYd2vXMi3b', at: 53 }, // Blinding Lights – The Weeknd
+  tears:   { uri: 'spotify:track:5QO79kh1waicV47BqGRL3g', at: 66 }, // Save Your Tears – The Weeknd
+  starboy: { uri: 'spotify:track:7MXVkk9YMctZqd1Srtv4MB', at: 41 }, // Starboy – The Weeknd
+  oot:     { uri: 'spotify:track:2SLwbpExuoBDZBpjfefCtV', at: 60 }, // Out of Time – The Weeknd
+  feel:    { uri: 'spotify:track:3dhjNA0jGA8vHBQ1VdD6vV', at: 59 }, // I Feel It Coming – The Weeknd
+  eyes:    { uri: 'spotify:track:7szuecWAPwGoV1e5vGu8tl', at: 51 }, // In Your Eyes – The Weeknd
+  kyetya:  { uri: 'spotify:track:0e6fZkLArSmDIHnZcIua7t', at: 61 }, // Không Yêu Em Thì Yêu Ai? – Vũ., Low G
 };
 /* ========================================================= */
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const img = (src, fallback) => src ? `<img src="${esc(src)}" alt="">` : fallback;
 const fmt = n => Number(n).toLocaleString('vi-VN');
 
 /* ---------- palettes (dark rim → bright core) ---------- */
@@ -106,6 +117,19 @@ const corner = {
   t:  'top:-100cqw;left:-25cqw',
 };
 
+function tripSlide(t, acc, song) {
+  return {
+    acc, dur: 12000, song, cls: 'photo',
+    html: () => `
+      <div class="ph"><img src="${esc(t.img)}" alt="${esc(t.place)}"></div>
+      <div class="ph-shade"></div>
+      <div class="label acc r">${esc(t.tag)}</div>
+      <div class="disp d1 r" style="margin-top:6px">${esc(t.place)}</div>
+      ${t.sub ? `<div class="disp d3 acc r" style="margin-top:6px">${esc(t.sub)}</div>` : ''}
+      <div class="body r" style="margin-top:10px">${esc(t.text)}</div>`,
+  };
+}
+
 /* ---------- slides ---------- */
 const SLIDES = [
   { // 0 cover
@@ -113,39 +137,35 @@ const SLIDES = [
     bg: () => topo(PAL.lime, corner.b, 4) + topo(PAL.coral, corner.tr, 9),
     html: () => `
       <div class="label r">Sinh nhật · 2026</div>
-      <div class="disp d1 r" style="margin-top:10px">${esc(DATA.name)}, năm 2026 của bạn đã được gói lại.</div>
-      <div class="body r" style="margin-top:14px">Bật âm thanh lên nhé 🔊</div>
+      <div class="disp d1 r" style="margin-top:10px">${esc(DATA.name)}, năm 2026 của em đã được gói lại.</div>
+      <div class="body r" style="margin-top:14px">Mỗi trang là một bài hát, nhớ bật âm thanh nhé 🔊</div>
       <button class="cta r" id="start">Mở quà</button>`,
   },
-  { // 1 intro track
-    acc: ACC.coral, dur: 7000,
-    bg: () => topo(PAL.coral, corner.bl, 7),
+  { // 1 birthday 26
+    acc: ACC.coral, dur: 9000, song: SONG.tayto,
+    bg: () => topo(PAL.coral, corner.bl, 7) + topo(PAL.glow, corner.tr, 19),
     html: () => `
-      <div class="label acc r">Intro Track</div>
-      <div class="disp d2 r" style="margin-top:10px">Mọi thứ bắt đầu từ đây.</div>
-      <div class="body r" style="margin-top:10px">Khoảnh khắc đầu tiên bạn “phát” trong năm 2026:</div>
-      <div class="track-card r">
-        <div class="art">${DATA.introTrack.emoji}</div>
-        <div><div class="t">${esc(DATA.introTrack.title)}</div><div class="s">${esc(DATA.introTrack.sub)}</div></div>
-        <div class="eq"><i></i><i></i><i></i><i></i></div>
-      </div>`,
+      <div class="label acc r">Happy Birthday</div>
+      <div class="disp big acc r">${DATA.age}</div>
+      <div class="disp d2 r">Chúc mừng sinh nhật em.</div>
+      <div class="body r" style="margin-top:12px">Chúc mừng em đã bước sang tuổi ${DATA.age}.</div>`,
+    onIn: () => setTimeout(() => burst(180), 900),
   },
-  { // 2 minutes
-    acc: ACC.lime, dur: 7000,
-    bg: () => arcs(ACC.lime) + topo(PAL.neon, corner.br, 2),
+  { // 2 fireworks
+    acc: ACC.lime, dur: 11000, song: SONG.dltad, cls: 'night bottom',
+    bg: () => topo(PAL.crate, 'bottom:-120cqw;left:-25cqw', 15),
     html: () => `
-      <div class="label r">Năm nay bạn đã tỏa sáng</div>
-      <div class="disp num acc r count">0</div>
-      <div class="disp d3 r">phút.</div>
-      <div class="body r" style="margin-top:14px">Không nghỉ phút nào. Top 0,001% người rạng rỡ nhất hành tinh.</div>`,
-    onIn: el => countUp(el.querySelector('.count'), DATA.minutes, 2200),
+      <div class="label acc r">Năm vừa rồi</div>
+      <div class="disp d2 r" style="margin-top:8px">Em đã có rất nhiều khoảnh khắc đẹp.</div>
+      <div class="disp d3 acc r" style="margin-top:12px">Cùng nhau ôn lại nhé.</div>`,
+    onIn: () => fireworks(10500),
   },
   { // 3 top song journey
-    acc: ACC.lav, dur: 9000,
+    acc: ACC.lav, dur: 10000, song: SONG.hddba,
     bg: () => topo(PAL.glow, corner.tr, 11),
     html: () => `
       <div class="label acc r">Top Song Journey</div>
-      <div class="disp d2 r" style="margin-top:8px">3 thứ bạn phát đi phát lại nhiều nhất.</div>
+      <div class="disp d2 r" style="margin-top:8px">3 thứ em phát đi phát lại nhiều nhất.</div>
       <div class="journey">
         ${DATA.topSongs.map((s, i) => `
           <div class="jrow" style="animation-delay:${0.9 + i * 0.35}s">
@@ -155,117 +175,43 @@ const SLIDES = [
           </div>`).join('')}
       </div>`,
   },
-  { // 4 top 5 genres
-    acc: ACC.coral, dur: 0,
-    bg: () => topo(PAL.coral, corner.br, 5),
+  tripSlide(DATA.trips[0], ACC.lime, SONG.ddce),
+  tripSlide(DATA.trips[1], ACC.coral, SONG.die),
+  tripSlide(DATA.trips[2], '#78D8F0', SONG.blind),
+  { // 7 minutes
+    acc: ACC.lime, dur: 9000, song: SONG.tears,
+    bg: () => arcs(ACC.lime) + topo(PAL.neon, corner.br, 2),
     html: () => `
-      <div class="label acc r">Top 5 Genres</div>
-      <div class="disp d2 r" style="margin-top:8px">Thể loại làm nên ${esc(DATA.shortName)}.</div>
-      <div class="genres">
-        ${DATA.genres.slice(0, 5).map((g, i) => `
-          <button class="genre int" data-i="${i}" style="animation-delay:${0.8 + i * 0.25}s">
-            <span class="fillbar" data-w="${100 - i * 16}"></span>
-            <span class="disp rk">${i + 1}</span><span class="n">${esc(g)}</span><span class="ic">▶</span>
-          </button>`).join('')}
-      </div>
-      <div class="hint r">Chạm vào để nghe · chạm mép phải để tiếp</div>`,
-    onIn: el => {
-      setTimeout(() => el.querySelectorAll('.fillbar').forEach(b => b.style.width = b.dataset.w + '%'), 1600);
-      el.querySelectorAll('.genre').forEach(b => b.onclick = () => {
-        el.querySelectorAll('.genre').forEach(x => x.classList.remove('on'));
-        b.classList.add('on');
-        Music.signature(+b.dataset.i);
-      });
-    },
+      <div class="label r">Một năm có</div>
+      <div class="disp num acc r count">0</div>
+      <div class="disp d3 r">phút.</div>
+      <div class="disp d2 r" style="margin-top:22px">Và cũng bấy nhiêu phút, anh nghĩ về em.</div>`,
+    onIn: el => countUp(el.querySelector('.count'), DATA.minutes, 2200),
   },
-  { // 5 sound status
-    acc: ACC.lav, dur: 9000,
-    bg: () => topo(PAL.lime, corner.tl, 13),
-    html: () => `
-      <div class="label acc r">Sound Status</div>
-      <svg class="status-illu r" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="56" fill="#3E3A8C"/>
-        <path d="M60 92 C 20 66, 26 30, 48 30 C 56 30, 60 38, 60 42 C 60 38, 64 30, 72 30 C 94 30, 100 66, 60 92Z" fill="#F4948C"/>
-        <circle cx="60" cy="60" r="56" fill="none" stroke="#CCEC74" stroke-width="3" stroke-dasharray="4 7"/>
-      </svg>
-      <div class="disp d1 r">${esc(DATA.soundStatus.me)}</div>
-      <div class="body r" style="margin-top:12px">${esc(DATA.soundStatus.desc)}</div>
-      <div class="statuses r">${DATA.soundStatus.all.map(s => `<span class="${s === DATA.soundStatus.me ? 'me' : ''}">${esc(s)}</span>`).join('')}</div>`,
-  },
-  { // 6 listening place
-    acc: ACC.lime, dur: 9000,
-    bg: () => topo(PAL.crate, corner.t, 21),
-    cls: 'bottom',
-    html: () => `
-      <div class="label acc r">Listening Place</div>
-      <div class="disp d3 r" style="margin-top:8px">Nếu năm 2026 của bạn là một nơi chốn, nó sẽ là…</div>
-      <div class="disp d1 acc r" style="margin-top:12px">${esc(DATA.listeningPlace.place)}</div>
-      <div class="body r" style="margin-top:12px">${esc(DATA.listeningPlace.desc)}</div>
-      <div class="chips r">${DATA.listeningPlace.moods.map(m => `<span>${esc(m)}</span>`).join('')}</div>`,
-  },
-  { // 7 listening age (guess first)
-    acc: ACC.coral, dur: 0,
-    bg: () => arcs(ACC.coral, 4) + topo(PAL.coral, corner.bl, 17),
-    html: () => {
-      const answer = DATA.age ? String(DATA.age) : 'Mãi mãi 18';
-      const opts = DATA.age ? [DATA.age - 2, DATA.age, DATA.age + 3].map(String) : ['17', 'Mãi mãi 18', '25'];
-      return `
-      <div class="label acc r">Listening Age</div>
-      <div class="disp d2 r" style="margin-top:8px">Đoán xem, hôm nay ${esc(DATA.shortName)} bước sang tuổi mấy?</div>
-      <div class="guesses r">${opts.map(o => `<button class="guess int" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div>
-      <div class="reveal" data-answer="${esc(answer)}">
-        <div class="disp d3 msg"></div>
-        <div class="hint">Chạm mép phải để tiếp</div>
-      </div>`;
-    },
-    onIn: el => {
-      const rv = el.querySelector('.reveal'), ans = rv.dataset.answer;
-      el.querySelectorAll('.guess').forEach(b => b.onclick = () => {
-        if (rv.classList.contains('show')) return;
-        el.querySelectorAll('.guess').forEach(x => x.classList.add(x.dataset.a === ans ? 'right' : 'wrong'));
-        rv.querySelector('.msg').textContent = b.dataset.a === ans ? 'Chuẩn luôn! 🎉 Chúc mừng tuổi mới!' : `Sai rồi 😝 Là ${ans} nhé. Chúc mừng tuổi mới!`;
-        rv.classList.add('show');
-        burst(200);
-      });
-    },
-  },
-  { // 8 audio twin
-    acc: ACC.lime, dur: 8000,
-    bg: () => topo(PAL.neon, corner.tr, 25),
-    html: () => `
-      <div class="label acc r">Audio Twin</div>
-      <div class="twins r">
-        <div class="av" style="background:${ACC.coral}">${img(DATA.avatar, '🎂')}</div>
-        <div class="av" style="background:${ACC.lav}">${img(DATA.fromAvatar, '🎁')}</div>
-      </div>
-      <span class="match r">Hợp gu 99%</span>
-      <div class="disp d2 r">Audio Twin của bạn là ${esc(DATA.from)}.</div>
-      <div class="body r" style="margin-top:10px">Ở cách bạn đúng ${esc(DATA.twin.distance)}. ${esc(DATA.twin.shared)}.</div>`,
-  },
-  { // 9 top artist trading card
-    acc: ACC.lav, dur: 0,
+  { // 8 top artist trading card
+    acc: ACC.lav, dur: 0, song: SONG.starboy,
     bg: () => topo(PAL.glow, corner.b, 31),
     html: () => `
       <div class="label acc r" style="text-align:center">Top Artist Trading Card</div>
       <div class="card-wrap pop int">
         <div class="tcard">
           <div class="foil"></div>
-          <div class="top"><span>WRAPPED '26</span><span class="rank">#1 CỦA NĂM</span></div>
-          <div class="photo">${img(DATA.avatar, '🎂')}</div>
+          <div class="top"><span>WRAPPED '26</span><span class="rank">${esc(DATA.card.rank)} CỦA NĂM</span></div>
+          <div class="photo"><img src="${esc(DATA.card.photo)}" alt=""></div>
           <div class="nm">${esc(DATA.name)}</div>
           <div class="stats">
             <div><small>Top Fan</small><b>${esc(DATA.card.topFan)}</b></div>
-            <div><small>Giờ bên nhau</small><b>${esc(DATA.card.hours)}</b></div>
+            <div><small>Tuổi mới</small><b>${DATA.age}</b></div>
           </div>
           <div class="shine"></div>
         </div>
       </div>
-      <div class="why r">${esc(DATA.card.why)}</div>
-      <div class="hint r" style="text-align:center">Nghiêng / rê chuột lên thẻ ✨</div>`,
+      <div class="why r">Top fan số 1 của ${esc(DATA.shortName)} năm nay: <b>${esc(DATA.card.topFan)}</b>.</div>
+      <div class="hint r" style="text-align:center">Nghiêng / rê chuột lên thẻ · chạm mép phải để tiếp</div>`,
     onIn: el => holoCard(el.querySelector('.tcard')),
   },
-  { // 10 time machine
-    acc: ACC.lime, dur: 8000,
+  { // 9 time machine
+    acc: ACC.lime, dur: 9000, song: SONG.oot,
     bg: () => topo(PAL.lime, corner.tr, 37),
     html: () => `
       <div class="label acc r">Time Machine</div>
@@ -277,48 +223,68 @@ const SLIDES = [
           </div>`).join('')}
       </div>`,
   },
-  { // 11 wish
-    acc: ACC.coral, dur: 15000,
+  { // 10 wish
+    acc: ACC.coral, dur: 15000, song: SONG.feel,
     bg: () => topo(PAL.coral, corner.br, 41) + topo(PAL.glow, corner.tl, 43),
     html: () => `
-      <div class="label acc r">Lời chúc 💌</div>
+      <div class="label acc r">Lời chúc</div>
       <div class="sp"></div>
       <div class="letter r">${esc(DATA.wish)}</div>
       <div class="sign r">— ${esc(DATA.from)}</div>`,
-    onIn: () => setTimeout(() => burst(160), 1200),
   },
-  { // 12 listening receipt
-    acc: ACC.lime, dur: 0,
+  { // 11 receipt
+    acc: ACC.lime, dur: 0, song: SONG.eyes,
     bg: () => topo(PAL.lime, corner.b, 47),
     html: () => {
       const d = new Date().toLocaleDateString('vi-VN');
+      const songs = new Set(SLIDES.map(s => s.song).filter(Boolean)).size;
       return `
       <div class="receipt-wrap pop">
         <div class="receipt">
-          <h3>LISTENING RECEIPT</h3>
+          <h3>WRAPPED RECEIPT</h3>
           <div class="c" style="margin-top:6px">${esc(DATA.name.toUpperCase())} · ${d}</div>
           <hr>
-          <div class="ln"><span>Phút tỏa sáng</span><span>${fmt(DATA.minutes)}</span></div>
-          <div class="ln"><span>Intro track</span><span>${esc(DATA.introTrack.emoji)}</span></div>
+          <div class="ln"><span>Sinh nhật lần thứ</span><span>${DATA.age}</span></div>
           <hr>
-          ${DATA.topSongs.map((s, i) => `<div class="ln"><span>${i + 1}. ${esc(s.title)}</span><span>x${fmt(s.plays)}</span></div>`).join('')}
+          ${DATA.trips.map((t, i) => `<div class="ln"><span>Chuyến đi ${String(i + 1).padStart(2, '0')}</span><span>${esc(t.place)}</span></div>`).join('')}
+          <div class="ln"><span>Concert</span><span>The Weeknd</span></div>
           <hr>
-          <div class="ln"><span>Thể loại #1</span><span>${esc(DATA.genres[0])}</span></div>
-          <div class="ln"><span>Sound status</span><span>${esc(DATA.soundStatus.me)}</span></div>
-          <div class="ln"><span>Tuổi mới</span><span>${DATA.age ? DATA.age : '18 mãi mãi'}</span></div>
-          <div class="ln"><span>Lời chúc kèm theo</span><span>∞</span></div>
+          <div class="ln"><span>Bài hát trong quà</span><span>${songs}</span></div>
+          <div class="ln"><span>Phút nghĩ về em</span><span>${fmt(DATA.minutes)}</span></div>
           <hr>
-          <div class="ln tot"><span>TỔNG CỘNG</span><span>VÔ GIÁ</span></div>
+          <div class="ln tot"><span>TỔNG KẾT</span><span>MỘT NĂM ĐẸP</span></div>
           <div class="barcode"></div>
-          <div class="c">HAPPY BIRTHDAY 🎂 CẢM ƠN ĐÃ “NGHE”</div>
+          <div class="c">HẸN GẶP LẠI Ở 2027</div>
         </div>
       </div>
-      <div class="row-btns r">
-        <button class="cta" id="share">Chia sẻ</button>
-        <button class="cta ghost" id="replay">Xem lại</button>
-      </div>`;
+      <div class="hint r">Còn một trang nữa · chạm mép phải</div>`;
     },
-    onIn: () => setTimeout(() => burst(240), 500),
+  },
+  { // 12 the question
+    acc: ACC.coral, dur: 0, song: SONG.kyetya, cls: 'ask',
+    bg: () => topo(PAL.coral, corner.br, 53) + topo(PAL.glow, corner.tl, 59),
+    html: () => `
+      <div class="label acc r">Một câu hỏi cuối</div>
+      <div class="disp d3 r" style="margin-top:10px">${esc(DATA.question.lead)}</div>
+      <div class="q r">${esc(DATA.question.ask)}</div>
+      <div class="choices r">
+        ${DATA.question.choices.map(c => `<button class="choice int" data-id="${c.id}">${esc(c.label)}</button>`).join('')}
+      </div>
+      <div class="compose">
+        <textarea id="note" class="int" maxlength="400" rows="2" placeholder="Gửi kèm vài dòng (không bắt buộc)"></textarea>
+        <button class="cta" id="send">Gửi câu trả lời</button>
+        <div class="err" id="err"></div>
+      </div>
+      <div class="answer">
+        <div class="disp d3 msg"></div>
+        <div class="body" style="margin-top:10px">Sinh nhật vui vẻ, ${esc(DATA.shortName)}.</div>
+        <div class="row-btns">
+          <button class="cta ghost" id="replay">Xem lại từ đầu</button>
+          <button class="cta ghost" id="change">Đổi câu trả lời</button>
+        </div>
+      </div>
+      <div class="hint r">Câu trả lời nào anh cũng tôn trọng.</div>`,
+    onIn: el => askSlide(el),
   },
 ];
 
@@ -333,6 +299,7 @@ const bars = [...barsEl.children];
 
 function render(i) {
   clearTimeout(timer);
+  fwStop();
   app.classList.remove('paused');
   idx = Math.max(0, Math.min(SLIDES.length - 1, i));
   const s = SLIDES[idx];
@@ -357,6 +324,7 @@ function render(i) {
   } else if (idx > 0) {
     bars[idx].classList.add('wait');
   }
+  if (s.song) Music.play(s.song);
   s.onIn && s.onIn(el);
   bindButtons();
 }
@@ -367,23 +335,16 @@ function resume() { if (!app.classList.contains('paused')) return; app.classList
 
 function bindButtons() {
   const start = document.getElementById('start');
-  if (start) start.onclick = () => { Music.start(); render(1); };
+  if (start) start.onclick = () => render(1);
   const replay = document.getElementById('replay');
   if (replay) replay.onclick = () => render(1);
-  const share = document.getElementById('share');
-  if (share) share.onclick = async () => {
-    const data = { title: document.title, text: `Wrapped sinh nhật của ${DATA.name} 🎂`, url: location.href };
-    try {
-      if (navigator.share) await navigator.share(data);
-      else { await navigator.clipboard.writeText(location.href); share.textContent = 'Đã copy link ✓'; }
-    } catch (e) { /* cancelled */ }
-  };
 }
 
 // tap left/right, hold to pause — ignores buttons & interactive bits
+const INTERACTIVE = 'button, .int, a, textarea, input';
 let holdT = null, held = false, downOK = false;
 app.addEventListener('pointerdown', e => {
-  downOK = !(idx === 0 || e.target.closest('button, .int, a'));
+  downOK = !(idx === 0 || e.target.closest(INTERACTIVE) || e.target.closest('#player'));
   if (!downOK) return;
   held = false;
   holdT = setTimeout(() => { held = true; pause(); }, 220);
@@ -399,7 +360,7 @@ app.addEventListener('pointerup', e => {
 });
 app.addEventListener('pointercancel', () => { clearTimeout(holdT); if (held) resume(); downOK = false; });
 document.addEventListener('keydown', e => {
-  if (idx === 0) return;
+  if (idx === 0 || e.target.closest && e.target.closest('textarea, input')) return;
   if (e.key === 'ArrowRight' || e.key === ' ') render(idx + 1);
   if (e.key === 'ArrowLeft') render(idx - 1);
 });
@@ -412,6 +373,67 @@ function countUp(el, to, ms) {
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+}
+
+/* ---------- the question: pick → (note) → send to ntfy ---------- */
+const ANSWER_KEY = 'ngan-wrapped-answer';
+function askSlide(el) {
+  const choices = [...el.querySelectorAll('.choice')];
+  const compose = el.querySelector('.compose'), answer = el.querySelector('.answer');
+  const send = el.querySelector('#send'), note = el.querySelector('#note'), err = el.querySelector('#err');
+  let picked = null;
+
+  const showAnswer = id => {
+    const c = DATA.question.choices.find(x => x.id === id);
+    choices.forEach(b => { b.disabled = true; b.classList.toggle('on', b.dataset.id === id); b.classList.toggle('off', b.dataset.id !== id); });
+    compose.classList.remove('show');
+    answer.querySelector('.msg').textContent = c ? c.reply : '';
+    answer.classList.add('show');
+    if (id === 'yes') burst(220);
+  };
+
+  const saved = (() => { try { return JSON.parse(localStorage.getItem(ANSWER_KEY)); } catch (e) { return null; } })();
+  if (saved && saved.id) showAnswer(saved.id);
+
+  choices.forEach(b => b.onclick = () => {
+    picked = b.dataset.id;
+    choices.forEach(x => x.classList.toggle('on', x === b));
+    compose.classList.add('show');
+    err.textContent = '';
+  });
+
+  send.onclick = async () => {
+    if (!picked) return;
+    const c = DATA.question.choices.find(x => x.id === picked);
+    send.disabled = true; send.textContent = 'Đang gửi…'; err.textContent = '';
+    const text = note.value.trim();
+    try {
+      const res = await fetch('https://ntfy.sh/', {
+        method: 'POST',
+        body: JSON.stringify({
+          topic: NOTIFY_TOPIC,
+          title: `${DATA.shortName} đã trả lời`,
+          message: `${c.label}${text ? `\n\nLời nhắn: ${text}` : ''}\n\n${new Date().toLocaleString('vi-VN')}`,
+          tags: [picked === 'yes' ? 'heart' : picked === 'wait' ? 'hourglass' : 'handshake'],
+          priority: 5,
+        }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      try { localStorage.setItem(ANSWER_KEY, JSON.stringify({ id: picked, at: Date.now() })); } catch (e) { /* private mode */ }
+      showAnswer(picked);
+    } catch (e) {
+      err.textContent = 'Hình như mạng đang chập chờn, em thử gửi lại giúp anh nhé.';
+    } finally {
+      send.disabled = false; send.textContent = 'Gửi câu trả lời';
+    }
+  };
+
+  el.querySelector('#change').onclick = () => {
+    try { localStorage.removeItem(ANSWER_KEY); } catch (e) { /* ignore */ }
+    picked = null; note.value = '';
+    choices.forEach(b => { b.disabled = false; b.classList.remove('on', 'off'); });
+    answer.classList.remove('show');
+  };
 }
 
 /* ---------- holographic trading card ---------- */
@@ -429,7 +451,6 @@ function holoCard(card) {
     set((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
   });
   card.addEventListener('pointerleave', () => set(.5, .5));
-  // idle wobble so it shimmers even without input
   let t = 0, active = true;
   const loop = () => { if (!card.isConnected) return; if (active) { t += .02; set(.5 + Math.sin(t) * .25, .5 + Math.cos(t * .8) * .15); } requestAnimationFrame(loop); };
   card.addEventListener('pointerenter', () => active = false);
@@ -441,85 +462,118 @@ function holoCard(card) {
   loop();
 }
 
-/* ---------- confetti ---------- */
+/* ---------- confetti + fireworks (one canvas) ---------- */
 const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
-let parts = [], running = false;
+let parts = [], running = false, fwTimer = null;
 function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
 addEventListener('resize', size); size();
+const COLS = ['#F4948C', '#CCEC74', '#A0A0F4', '#78D8F0', '#F2B54A', '#fff'];
+function kick() { if (!running) { running = true; requestAnimationFrame(tick); } }
+
 function burst(n) {
-  const cols = ['#F4948C', '#CCEC74', '#A0A0F4', '#78D8F0', '#F2B54A', '#fff'];
+  const r = app.getBoundingClientRect();
   for (let i = 0; i < n; i++) parts.push({
-    x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45,
+    k: 'c', x: r.left + r.width / 2 + (Math.random() - .5) * 200, y: r.top + r.height * .45,
     vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4,
     w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
-    c: cols[i % cols.length], life: 0,
+    c: COLS[i % COLS.length], life: 0, max: 400,
   });
-  if (!running) { running = true; requestAnimationFrame(tick); }
+  kick();
 }
+function rocket() {
+  const r = app.getBoundingClientRect();
+  const x = r.left + r.width * (.15 + Math.random() * .7);
+  parts.push({ k: 'r', x, y: r.bottom, px: x, py: r.bottom, vx: (Math.random() - .5) * 1.5, vy: -(r.height * .016 + Math.random() * 3),
+    ty: r.top + r.height * (.12 + Math.random() * .3), c: COLS[Math.floor(Math.random() * COLS.length)], life: 0, max: 200 });
+  kick();
+}
+function explode(p) {
+  const n = 70 + Math.floor(Math.random() * 40), sp = 2 + Math.random() * 3;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * 2 * i / n + Math.random() * .1, v = sp * (.5 + Math.random() * .6);
+    parts.push({ k: 's', x: p.x, y: p.y, px: p.x, py: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      c: Math.random() < .25 ? '#fff' : p.c, life: 0, max: 55 + Math.random() * 35 });
+  }
+}
+function fireworks(ms) {
+  fwStop();
+  const until = Date.now() + ms;
+  const go = () => { if (Date.now() > until) return; rocket(); if (Math.random() < .35) rocket(); fwTimer = setTimeout(go, 380 + Math.random() * 520); };
+  fwTimer = setTimeout(go, 500);
+}
+function fwStop() { clearTimeout(fwTimer); parts = parts.filter(p => p.k === 'c'); }
+
 function tick() {
   cx.clearRect(0, 0, innerWidth, innerHeight);
-  parts = parts.filter(p => p.y < innerHeight + 40 && p.life < 400);
+  const born = [];
+  parts = parts.filter(p => {
+    p.life++;
+    if (p.k === 'c') return p.y < innerHeight + 40 && p.life < p.max;
+    if (p.k === 'r') { if (p.y <= p.ty || p.vy >= -1) { born.push(p); return false; } return true; }
+    return p.life < p.max;
+  });
+  born.forEach(explode);
+  cx.lineCap = 'round';
   for (const p of parts) {
-    p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
-    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+    if (p.k === 'c') {
+      p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+      continue;
+    }
+    p.px = p.x; p.py = p.y;
+    if (p.k === 'r') { p.vy *= .985; p.x += p.vx; p.y += p.vy; }
+    else { p.vx *= .965; p.vy = p.vy * .965 + .07; p.x += p.vx; p.y += p.vy; }
+    const a = p.k === 'r' ? 1 : Math.max(0, 1 - p.life / p.max);
+    cx.globalAlpha = a; cx.strokeStyle = p.c; cx.lineWidth = p.k === 'r' ? 2.5 : 2;
+    cx.beginPath(); cx.moveTo(p.px - (p.x - p.px) * 2, p.py - (p.y - p.py) * 2); cx.lineTo(p.x, p.y); cx.stroke();
   }
+  cx.globalAlpha = 1;
   if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
 }
 
-/* ---------- music: Happy Birthday (public domain), visuals pulse to it ---------- */
+/* ---------- music: one Spotify embed, a song per slide ---------- */
 const Music = (() => {
-  let ac, master, on = true, duck;
-  const mel = [[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],
-               [67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
-               [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],
-               [77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
-  const bass = [48, 43, 43, 48, 48, 53, 48, 43, 48];
-  const beat = .42;
-  const f = m => 440 * Math.pow(2, (m - 69) / 12);
-  const root = document.documentElement;
-  function note(m, t, d, type, vol, out = master) {
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.value = f(m);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02);
-    g.gain.exponentialRampToValueAtTime(.0001, t + d * .95);
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + d);
+  const box = document.getElementById('player');
+  let ctrl = null, cur = null, want = null, on = true, playT = null, paused = true, seekFor = null;
+  const s = document.createElement('script');
+  s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true;
+  document.head.appendChild(s);
+  window.onSpotifyIframeApiReady = api => {
+    const first = want || SONG.tayto;
+    api.createController(document.getElementById('spot'), { uri: first.uri, width: '100%', height: 80 }, c => {
+      ctrl = c; cur = first.uri; seekFor = first;
+      c.addListener('playback_update', e => {
+        const d = e.data;
+        paused = d.isPaused;
+        // jump to the highlight once the track is actually playing (full track only; previews are 30s)
+        if (seekFor && !d.isPaused && !d.isBuffering && d.duration > 0) {
+          const song = seekFor; seekFor = null;
+          if (d.duration > 35000 && song.at && d.position < song.at * 1000 - 3000) c.seek(song.at);
+        }
+      });
+      c.addListener('ready', () => { if (want && on) { if (want.uri !== cur) load(want); kickPlay(); } });
+    });
+  };
+  function load(song) { cur = song.uri; seekFor = song; ctrl.loadUri(song.uri); }
+  function kickPlay() {
+    if (!ctrl || !on) return;
+    ctrl.play();
+    clearTimeout(playT); playT = setTimeout(() => { if (on && paused) ctrl.play(); }, 1200); // loadUri can swallow the first play
   }
-  function pulseAt(t, amt) {
-    const ms = (t - ac.currentTime) * 1000;
-    setTimeout(() => { if (on) root.style.setProperty('--pulse', amt); setTimeout(() => root.style.setProperty('--pulse', 0), 140); }, ms);
-  }
-  function play() {
-    const t0 = ac.currentTime + .1; let t = t0, total = 0;
-    for (const [m, b] of mel) { note(m, t, b * beat, 'triangle', .22); note(m + 12, t, b * beat, 'sine', .05); pulseAt(t, b >= 1 ? 1 : .6); t += b * beat; total += b; }
-    for (let i = 0; i < total / 3; i++) note(bass[i % bass.length], t0 + i * 3 * beat, 3 * beat, 'sine', .14);
-    setTimeout(play, (total * beat + 1.2) * 1000);
-  }
-  // "signature sound" for each genre: a short distinct riff
-  const SIG = [
-    { w: 'sine', n: [72, 76, 79, 84], s: .12 },        // dễ thương: chuông lanh canh
-    { w: 'square', n: [60, 67, 60, 72, 71], s: .1 },    // hài hước: bíp bíp
-    { w: 'triangle', n: [55, 59, 62, 67, 71], s: .14 },  // ăn uống: no căng
-    { w: 'sine', n: [67, 64, 60, 55], s: .3 },          // ngủ nướng: chậm dần
-    { w: 'sawtooth', n: [64, 64, 71, 71, 76], s: .09 }, // selfie: tách tách
-  ];
   return {
-    start() {
-      if (ac) return;
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-      master = ac.createGain(); master.gain.value = on ? .6 : 0; master.connect(ac.destination);
-      play();
+    play(song) {
+      want = song; box.classList.add('show');
+      if (!ctrl) return;
+      if (song.uri !== cur) load(song);
+      kickPlay();
     },
-    signature(i) {
-      if (!ac) this.start();
-      const sig = SIG[i % SIG.length];
-      const out = ac.createGain(); out.gain.value = on ? .9 : 0; out.connect(ac.destination);
-      master.gain.setTargetAtTime(on ? .12 : 0, ac.currentTime, .05);
-      clearTimeout(duck); duck = setTimeout(() => master.gain.setTargetAtTime(on ? .6 : 0, ac.currentTime, .3), sig.n.length * sig.s * 1000 + 600);
-      sig.n.forEach((m, k) => { const t = ac.currentTime + k * sig.s; note(m, t, sig.s * 2.2, sig.w, sig.w === 'sine' ? .3 : .12, out); pulseAt(t, 1); });
+    toggle() {
+      on = !on;
+      if (ctrl) on ? ctrl.resume() : ctrl.pause();
+      return on;
     },
-    toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? .6 : 0, ac.currentTime, .05); return on; },
   };
 })();
 document.getElementById('mute').onclick = e => { e.stopPropagation(); e.currentTarget.textContent = Music.toggle() ? '🔊' : '🔇'; };
 
-render(0);
+render(+new URLSearchParams(location.search).get('s') || 0); // ?s=N mở thẳng slide N (để xem thử)

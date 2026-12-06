@@ -52,26 +52,26 @@ const DATA = {
   // Wishlist 2027 — mặt sau album: mỗi track là một điều chúc
   wishlist: {
     title: 'WISHLIST 2027',
-    sub: 'PRE-SAVE · 9 TRACKS',
+    sub: 'PRE-SAVE · 8 + 1 TRACKS',
     tracks: [
-      ['Ngủ Đủ 8 Tiếng', '3:26', 'Báo thức kêu một lần là dậy, không ai nhắn việc sau 10 giờ tối.'],
-      ['Lương Lên Đều', '2:26', 'Deadline vừa sức, sếp dễ thương, cuối tháng ví vẫn còn dày.'],
-      ['Khỏe Re', '3:01', 'Không ốm vặt, đau lưng chỉ vì đi chơi nhiều quá.'],
-      ['Thêm Vé Máy Bay', '4:12', 'Lý Sơn, Hội An, Singapore mới là mùa một thôi.'],
-      ['Concert Season', '3:45', 'Ghế xịn, sóng khỏe, idol hát đúng bài em thích.'],
-      ['Ăn Gì Cũng Ngon', '2:58', 'Quán mới nào cũng trúng, không bao giờ phải nghĩ trưa nay ăn gì.'],
-      ['Hội Bạn Thân', '3:33', 'Vẫn đủ người cho mọi kèo, dù kèo lên lúc 11 giờ đêm.'],
-      ['Là Chính Mình', '3:10', 'Cứ là Ngân thôi, phiên bản nào cũng ổn.'],
+      ['Ngủ Ngon Nhé', '3:26', 'Ngủ đủ giấc, dậy không cần thương lượng với chiếc báo thức.'],
+      ['Main Character', '3:48', 'Công việc thuận lợi, deadline biết điều và sếp luôn dễ tính.'],
+      ['Full Pin', '4:02', 'Sức khỏe ổn định, năng lượng lúc nào cũng đầy pin.'],
+      ['Next Destination', '3:51', 'Thêm nhiều chuyến đi hay, thêm những nơi đáng để nhớ.'],
+      ['One More Song', '4:16', 'Sớm có thêm concert xịn, hát khản giọng vẫn thấy đáng tiền.'],
+      ['Good Taste', '3:32', 'Ăn ngon, uống ngon, tìm được nhiều quán hợp gu.'],
+      ['Good Company', '3:45', 'Luôn có những người bạn chân thành, vui vẻ và đáng tin.'],
+      ['Just Be You', '3:59', 'Ngày càng hiểu mình muốn gì, thích gì và xứng đáng với gì.'],
     ],
-    bonus: ['Bonus Track: Có Anh Trong Credit?', '?:??', 'Chưa phát hành. Tùy em duyệt.'],
+    bonus: ['Bonus: See You Around', '3:08', 'Mong năm tới có vài cuộc hẹn tình cờ mà không cần tình cờ lắm.'],
   },
 
-  // Liner notes — vài dòng như tin nhắn
+  // Liner notes — viết cùng ChatGPT
   linerNotes: [
-    'Năm nay em đi Lý Sơn, Hội An, rồi bay sang Singapore nghe The Weeknd hát tận nơi. Anh thì chủ yếu xem story và thả tim cho đúng giờ.',
-    'Nhìn lại thấy em sống một năm rất đã: đi nhiều, cười nhiều, chụp ảnh cũng đẹp lên trông thấy.',
-    'Tuổi 26 chúc em cứ tiếp tục như vậy, thêm chút bình yên và bớt chút deadline.',
-    'Sinh nhật vui nhé, Ngân.',
+    'Một năm nữa lại qua, và nhìn lại thì em cũng có kha khá highlight đấy. Từ Lý Sơn, Hội An đến Singapore xem The Weeknd, rồi Tết lại về Hà Nội. Lịch trình nghe thôi đã thấy không chịu ngồi yên rồi.',
+    'Anh nghĩ 2026 của em có nhiều khoảnh khắc đáng nhớ. Mong là trong đó có cả những buổi nghe đĩa than thật chill, những chuyến đi không cần vội và những ngày chẳng có gì đặc biệt nhưng vẫn thấy vui.',
+    'Sang 2027, chúc em có thêm nhiều thứ để mong chờ, nhiều nơi để khám phá, công việc suôn sẻ và luôn gặp được những người khiến em cảm thấy thoải mái khi ở cạnh. À, nhớ ngủ đủ nhé, không phải cứ sống như nhân vật chính là phải thức đến ba giờ sáng đâu.',
+    'Còn anh thì hy vọng năm tới vẫn có cơ hội được nghe em kể thêm nhiều chuyện hay ho, thỉnh thoảng góp mặt trong vài kỷ niệm đẹp của em. Chúc mừng sinh nhật tuổi 26 nhé. Mong album tuổi mới của em toàn track hay, không có bài skip!',
   ],
 
   question: {

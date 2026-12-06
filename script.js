@@ -7,49 +7,54 @@ const DATA = {
   age: 26,
   from: 'Hải Anh',
 
+  cover: { title: 'NGÂN MILLO WRAPPED 2026', sub: 'Một món quà nhỏ, mở ra xem nhé.' },
+  birthday: { title: 'Happy Birthday Ngân!', sub: 'Chúc em tuổi mới nhiều trải nghiệm hay và ít deadline dí.' },
+  recap: { title: '365 ngày, không thiếu chuyện vui.', sub: 'Cùng tua lại vài khoảnh khắc đáng nhớ nhé.' },
+
+  // Các trang ảnh: chỉ ảnh + một nhãn ngắn. Nhiều ảnh thì tự chuyển qua lại.
+  moments: [
+    { when: '02 / 2026', label: 'LUNAR NEW YEAR ERA', imgs: ['img/tet-1.jpg', 'img/tet-2.jpg'] },
+    { when: '05 / 2026', label: 'ISLAND MODE: ON', imgs: ['img/lyson-1.jpg', 'img/lyson-2.jpg'] },
+    { when: '07 / 2026', label: 'HOI AN DIARIES', imgs: ['img/hoian-2.jpg'] },
+    { when: '10 / 2026', label: 'THE WEEKND & CITY LIGHTS', imgs: ['img/sg-concert.jpg', 'img/sg-marina.jpg'] },
+    { when: '10 / 2026', label: 'VINYL NIGHT', imgs: ['img/vinyl.jpg'] },
+  ],
+
   minutes: 525600,
+  minutesText: ['Một năm có chừng ấy phút.', 'Và có kha khá phút trong đó anh nghĩ đến em.'],
 
-  // Top Song Journey: top 3, số lần phát, lần đầu "nghe"
-  topSongs: [
-    { title: 'Cười không nhặt được mồm', plays: 1204, first: '01/01' },
-    { title: 'Trà sữa full topping', plays: 365, first: '03/01' },
-    { title: 'Ngủ thêm 5 phút nữa thôi', plays: 300, first: '02/01' },
-  ],
-
-  trips: [
-    { img: 'lyson.jpg', place: 'Lý Sơn', tag: 'Chuyến đi 01',
-      text: 'Trời xanh, nước trong, nắng gắt. Một tấm ảnh không cần chỉnh màu.' },
-    { img: 'hoian.jpg', place: 'Hội An', tag: 'Chuyến đi 02',
-      text: 'Hoa giấy, xe đạp, váy xanh. Một góc phố cũ vừa khéo thành bìa album.' },
-    { img: 'singapore.jpg', place: 'Singapore', tag: 'Chuyến đi 03 · Live',
-      sub: 'The Weeknd, live.',
-      text: 'Một sân vận động, mấy chục nghìn người, và em ở đó nghe tận tai những bài đã nghe cả năm.' },
-  ],
-
-  card: { photo: 'hoian.jpg', topFan: 'Hải Anh', rank: '#1' },
+  card: { photo: 'img/vinyl.jpg', topFan: 'Hải Anh', rank: '#1', line: 'Không cần thuật toán, anh tự chọn.' },
 
   timeMachine: [
-    { year: 2024, word: 'Dễ thương' },
-    { year: 2025, word: 'Dễ thương hơn' },
-    { year: 2026, word: 'Dễ thương nhất' },
+    { year: 2024, word: 'New Discovery' },
+    { year: 2025, word: 'Main Character' },
+    { year: 2026, word: 'Premium Edition' },
   ],
 
-  wish: `Tuổi 26, chúc em luôn khỏe mạnh, bình yên
-và vững vàng với những gì mình chọn.
-
-Mong công việc thuận lợi,
-những chuyến đi tiếp theo còn đẹp hơn năm nay,
-và ngày nào cũng có lý do để cười.
-
-Sinh nhật vui vẻ nhé.`,
+  // Lời chúc in dạng hóa đơn
+  receipt: {
+    store: 'NGAN MILLO STORE',
+    title: 'BIRTHDAY RECEIPT',
+    items: [
+      ['Tuổi mới', '+26'],
+      ['Niềm vui', 'Unlimited'],
+      ['Sức khỏe', 'Full bar'],
+      ['Chuyến đi', 'More, please'],
+      ['Kỷ niệm', 'Unforgettable'],
+      ['May mắn', 'x100'],
+      ['Người thương quý', 'Always nearby'],
+    ],
+    total: ['TỔNG', 'HAPPY 26'],
+    footer: ['THANK YOU FOR EXISTING.', 'SEE YOU IN 2027!'],
+    note: 'Chúc em tuổi 26 thật nhiều điều đáng mong chờ.',
+  },
 
   question: {
     lead: 'Anh có một chuyện hơi tò mò muốn hỏi em.',
     ask: 'Nếu anh muốn tìm hiểu em nhiều hơn, không chỉ đơn thuần là bạn bè, thì em có sẵn lòng cho anh một cơ hội không?',
     choices: [
-      { id: 'yes', label: 'Có, em sẵn lòng', reply: 'Cảm ơn em. Anh sẽ trân trọng cơ hội này.' },
-      { id: 'wait', label: 'Cho em thêm thời gian nhé', reply: 'Không vội đâu. Em cứ thong thả, anh vẫn ở đây.' },
-      { id: 'friend', label: 'Mình cứ là bạn tốt nhé', reply: 'Anh hiểu, và cảm ơn em đã trả lời thật lòng. Mình vẫn là bạn tốt như trước nhé.' },
+      { id: 'yes', label: 'Có, mình thử tìm hiểu nhé.', reply: 'Vậy mình bắt đầu từ từ nhé. Anh rất vui vì em đồng ý.' },
+      { id: 'no', label: 'Chắc là chưa, anh nhé.', reply: 'Anh hiểu mà. Cảm ơn em đã thành thật. Mình cứ thoải mái như trước nhé.' },
     ],
   },
 };
@@ -117,155 +122,128 @@ const corner = {
   t:  'top:-100cqw;left:-25cqw',
 };
 
-function tripSlide(t, acc, song) {
+function momentSlide(m, acc, song) {
   return {
-    acc, dur: 12000, song, cls: 'photo',
+    acc, dur: m.imgs.length > 1 ? 11000 : 8000, song, cls: 'photo',
     html: () => `
-      <div class="ph"><img src="${esc(t.img)}" alt="${esc(t.place)}"></div>
+      <div class="ph">${m.imgs.map((src, i) => `<img src="${esc(src)}" alt="" class="${i ? '' : 'on'}">`).join('')}</div>
       <div class="ph-shade"></div>
-      <div class="label acc r">${esc(t.tag)}</div>
-      <div class="disp d1 r" style="margin-top:6px">${esc(t.place)}</div>
-      ${t.sub ? `<div class="disp d3 acc r" style="margin-top:6px">${esc(t.sub)}</div>` : ''}
-      <div class="body r" style="margin-top:10px">${esc(t.text)}</div>`,
+      <div class="label r">${esc(m.when)}</div>
+      <div class="disp d2 acc r" style="margin-top:6px">${esc(m.label)}</div>`,
+    onIn: el => {
+      const imgs = [...el.querySelectorAll('.ph img')];
+      if (imgs.length < 2) return;
+      let k = 0;
+      const step = () => { if (!el.isConnected) return; imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); setTimeout(step, 5000); };
+      setTimeout(step, 5000);
+    },
   };
 }
 
 /* ---------- slides ---------- */
+const MOMENT_SONGS = [SONG.hddba, SONG.ddce, SONG.die, SONG.blind, SONG.eyes];
+const MOMENT_ACC = [ACC.coral, ACC.lime, ACC.coral, '#78D8F0', ACC.lav];
+
 const SLIDES = [
-  { // 0 cover
+  { // cover
     acc: ACC.lime, dur: 0,
     bg: () => topo(PAL.lime, corner.b, 4) + topo(PAL.coral, corner.tr, 9),
     html: () => `
       <div class="label r">Sinh nhật · 2026</div>
-      <div class="disp d1 r" style="margin-top:10px">${esc(DATA.name)}, năm 2026 của em đã được gói lại.</div>
-      <div class="body r" style="margin-top:14px">Mỗi trang là một bài hát, nhớ bật âm thanh nhé 🔊</div>
+      <div class="disp d1 r" style="margin-top:10px">${esc(DATA.cover.title)}</div>
+      <div class="body r" style="margin-top:14px">${esc(DATA.cover.sub)}</div>
       <button class="cta r" id="start">Mở quà</button>`,
   },
-  { // 1 birthday 26
+  { // birthday 26
     acc: ACC.coral, dur: 9000, song: SONG.tayto,
     bg: () => topo(PAL.coral, corner.bl, 7) + topo(PAL.glow, corner.tr, 19),
     html: () => `
-      <div class="label acc r">Happy Birthday</div>
       <div class="disp big acc r">${DATA.age}</div>
-      <div class="disp d2 r">Chúc mừng sinh nhật em.</div>
-      <div class="body r" style="margin-top:12px">Chúc mừng em đã bước sang tuổi ${DATA.age}.</div>`,
+      <div class="disp d2 r">${esc(DATA.birthday.title)}</div>
+      <div class="body r" style="margin-top:12px">${esc(DATA.birthday.sub)}</div>`,
     onIn: () => setTimeout(() => burst(180), 900),
   },
-  { // 2 fireworks
+  { // fireworks
     acc: ACC.lime, dur: 11000, song: SONG.dltad, cls: 'night bottom',
     bg: () => topo(PAL.crate, 'bottom:-120cqw;left:-25cqw', 15),
     html: () => `
-      <div class="label acc r">Năm vừa rồi</div>
-      <div class="disp d2 r" style="margin-top:8px">Em đã có rất nhiều khoảnh khắc đẹp.</div>
-      <div class="disp d3 acc r" style="margin-top:12px">Cùng nhau ôn lại nhé.</div>`,
+      <div class="disp d2 r">${esc(DATA.recap.title)}</div>
+      <div class="disp d3 acc r" style="margin-top:12px">${esc(DATA.recap.sub)}</div>`,
     onIn: () => fireworks(10500),
   },
-  { // 3 top song journey
-    acc: ACC.lav, dur: 10000, song: SONG.hddba,
-    bg: () => topo(PAL.glow, corner.tr, 11),
-    html: () => `
-      <div class="label acc r">Top Song Journey</div>
-      <div class="disp d2 r" style="margin-top:8px">3 thứ em phát đi phát lại nhiều nhất.</div>
-      <div class="journey">
-        ${DATA.topSongs.map((s, i) => `
-          <div class="jrow" style="animation-delay:${0.9 + i * 0.35}s">
-            <span class="disp rk">${i + 1}</span>
-            <span><div class="t">${esc(s.title)}</div><div class="s">Lần đầu: ${esc(s.first)}</div></span>
-            <span class="pl">${fmt(s.plays)}<small>lượt phát</small></span>
-          </div>`).join('')}
-      </div>`,
-  },
-  tripSlide(DATA.trips[0], ACC.lime, SONG.ddce),
-  tripSlide(DATA.trips[1], ACC.coral, SONG.die),
-  tripSlide(DATA.trips[2], '#78D8F0', SONG.blind),
-  { // 7 minutes
-    acc: ACC.lime, dur: 9000, song: SONG.tears,
+  ...DATA.moments.map((m, i) => momentSlide(m, MOMENT_ACC[i % MOMENT_ACC.length], MOMENT_SONGS[i % MOMENT_SONGS.length])),
+  { // minutes
+    acc: ACC.lime, dur: 10000, song: SONG.tears,
     bg: () => arcs(ACC.lime) + topo(PAL.neon, corner.br, 2),
     html: () => `
-      <div class="label r">Một năm có</div>
       <div class="disp num acc r count">0</div>
-      <div class="disp d3 r">phút.</div>
-      <div class="disp d2 r" style="margin-top:22px">Và cũng bấy nhiêu phút, anh nghĩ về em.</div>`,
+      <div class="disp d3 r">PHÚT</div>
+      <div class="body big-body r" style="margin-top:22px">${esc(DATA.minutesText[0])}</div>
+      <div class="disp d3 r" style="margin-top:6px">${esc(DATA.minutesText[1])}</div>`,
     onIn: el => countUp(el.querySelector('.count'), DATA.minutes, 2200),
   },
-  { // 8 top artist trading card
+  { // top artist trading card
     acc: ACC.lav, dur: 0, song: SONG.starboy,
     bg: () => topo(PAL.glow, corner.b, 31),
     html: () => `
-      <div class="label acc r" style="text-align:center">Top Artist Trading Card</div>
+      <div class="label acc r" style="text-align:center">Top Artist 2026</div>
       <div class="card-wrap pop int">
         <div class="tcard">
           <div class="foil"></div>
-          <div class="top"><span>WRAPPED '26</span><span class="rank">${esc(DATA.card.rank)} CỦA NĂM</span></div>
+          <div class="top"><span>WRAPPED '26</span><span class="rank">${esc(DATA.card.rank)} ARTIST</span></div>
           <div class="photo"><img src="${esc(DATA.card.photo)}" alt=""></div>
           <div class="nm">${esc(DATA.name)}</div>
           <div class="stats">
             <div><small>Top Fan</small><b>${esc(DATA.card.topFan)}</b></div>
-            <div><small>Tuổi mới</small><b>${DATA.age}</b></div>
+            <div><small>Level</small><b>${DATA.age}</b></div>
           </div>
           <div class="shine"></div>
         </div>
       </div>
-      <div class="why r">Top fan số 1 của ${esc(DATA.shortName)} năm nay: <b>${esc(DATA.card.topFan)}</b>.</div>
-      <div class="hint r" style="text-align:center">Nghiêng / rê chuột lên thẻ · chạm mép phải để tiếp</div>`,
+      <div class="why r">${esc(DATA.card.line)}</div>`,
     onIn: el => holoCard(el.querySelector('.tcard')),
   },
-  { // 9 time machine
+  { // time machine
     acc: ACC.lime, dur: 9000, song: SONG.oot,
     bg: () => topo(PAL.lime, corner.tr, 37),
     html: () => `
       <div class="label acc r">Time Machine</div>
-      <div class="disp d2 r" style="margin-top:8px">Nhìn lại hành trình của ${esc(DATA.shortName)}.</div>
       <div class="tm">
         ${DATA.timeMachine.map((t, i, a) => `
-          <div class="yr ${i === a.length - 1 ? 'now' : ''}" style="animation-delay:${0.9 + i * 0.6}s">
+          <div class="yr ${i === a.length - 1 ? 'now' : ''}" style="animation-delay:${0.7 + i * 0.6}s">
             <div class="y">${t.year}</div><div class="w">${esc(t.word)}</div>
           </div>`).join('')}
       </div>`,
   },
-  { // 10 wish
-    acc: ACC.coral, dur: 15000, song: SONG.feel,
-    bg: () => topo(PAL.coral, corner.br, 41) + topo(PAL.glow, corner.tl, 43),
-    html: () => `
-      <div class="label acc r">Lời chúc</div>
-      <div class="sp"></div>
-      <div class="letter r">${esc(DATA.wish)}</div>
-      <div class="sign r">— ${esc(DATA.from)}</div>`,
-  },
-  { // 11 receipt
-    acc: ACC.lime, dur: 0, song: SONG.eyes,
+  { // birthday receipt (lời chúc)
+    acc: ACC.lime, dur: 0, song: SONG.feel,
     bg: () => topo(PAL.lime, corner.b, 47),
     html: () => {
-      const d = new Date().toLocaleDateString('vi-VN');
-      const songs = new Set(SLIDES.map(s => s.song).filter(Boolean)).size;
+      const R = DATA.receipt, d = new Date().toLocaleDateString('vi-VN');
       return `
       <div class="receipt-wrap pop">
         <div class="receipt">
-          <h3>WRAPPED RECEIPT</h3>
-          <div class="c" style="margin-top:6px">${esc(DATA.name.toUpperCase())} · ${d}</div>
+          <div class="c">${esc(R.store)}</div>
+          <h3 style="margin-top:4px">${esc(R.title)}</h3>
+          <div class="c" style="margin-top:6px">${d}</div>
           <hr>
-          <div class="ln"><span>Sinh nhật lần thứ</span><span>${DATA.age}</span></div>
+          ${R.items.map(([k, v], i) => `<div class="ln"><span>${String(i + 1).padStart(2, '0')}. ${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
           <hr>
-          ${DATA.trips.map((t, i) => `<div class="ln"><span>Chuyến đi ${String(i + 1).padStart(2, '0')}</span><span>${esc(t.place)}</span></div>`).join('')}
-          <div class="ln"><span>Concert</span><span>The Weeknd</span></div>
+          <div class="ln tot"><span>${esc(R.total[0])}</span><span>${esc(R.total[1])}</span></div>
           <hr>
-          <div class="ln"><span>Bài hát trong quà</span><span>${songs}</span></div>
-          <div class="ln"><span>Phút nghĩ về em</span><span>${fmt(DATA.minutes)}</span></div>
-          <hr>
-          <div class="ln tot"><span>TỔNG KẾT</span><span>MỘT NĂM ĐẸP</span></div>
           <div class="barcode"></div>
-          <div class="c">HẸN GẶP LẠI Ở 2027</div>
+          ${R.footer.map(f => `<div class="c">${esc(f)}</div>`).join('')}
         </div>
       </div>
-      <div class="hint r">Còn một trang nữa · chạm mép phải</div>`;
+      <div class="note r">${esc(R.note)}<span>— ${esc(DATA.from)}</span></div>`;
     },
+    onIn: () => setTimeout(() => burst(160), 700),
   },
-  { // 12 the question
+  { // the question
     acc: ACC.coral, dur: 0, song: SONG.kyetya, cls: 'ask',
     bg: () => topo(PAL.coral, corner.br, 53) + topo(PAL.glow, corner.tl, 59),
     html: () => `
-      <div class="label acc r">Một câu hỏi cuối</div>
-      <div class="disp d3 r" style="margin-top:10px">${esc(DATA.question.lead)}</div>
+      <div class="disp d3 r">${esc(DATA.question.lead)}</div>
       <div class="q r">${esc(DATA.question.ask)}</div>
       <div class="choices r">
         ${DATA.question.choices.map(c => `<button class="choice int" data-id="${c.id}">${esc(c.label)}</button>`).join('')}
@@ -277,13 +255,11 @@ const SLIDES = [
       </div>
       <div class="answer">
         <div class="disp d3 msg"></div>
-        <div class="body" style="margin-top:10px">Sinh nhật vui vẻ, ${esc(DATA.shortName)}.</div>
         <div class="row-btns">
           <button class="cta ghost" id="replay">Xem lại từ đầu</button>
           <button class="cta ghost" id="change">Đổi câu trả lời</button>
         </div>
-      </div>
-      <div class="hint r">Câu trả lời nào anh cũng tôn trọng.</div>`,
+      </div>`,
     onIn: el => askSlide(el),
   },
 ];
@@ -414,7 +390,7 @@ function askSlide(el) {
           topic: NOTIFY_TOPIC,
           title: `${DATA.shortName} đã trả lời`,
           message: `${c.label}${text ? `\n\nLời nhắn: ${text}` : ''}\n\n${new Date().toLocaleString('vi-VN')}`,
-          tags: [picked === 'yes' ? 'heart' : picked === 'wait' ? 'hourglass' : 'handshake'],
+          tags: [picked === 'yes' ? 'tada' : 'handshake'],
           priority: 5,
         }),
       });

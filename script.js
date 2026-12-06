@@ -13,11 +13,11 @@ const DATA = {
 
   // Các trang ảnh: chỉ ảnh + một nhãn ngắn. Nhiều ảnh thì tự chuyển qua lại.
   moments: [
-    { when: '02 / 2026', label: 'LUNAR NEW YEAR ERA', imgs: ['img/tet-1.jpg', 'img/tet-2.jpg'] },
-    { when: '05 / 2026', label: 'ISLAND MODE: ON', imgs: ['img/lyson-1.jpg', 'img/lyson-2.jpg'] },
-    { when: '07 / 2026', label: 'HOI AN DIARIES', imgs: ['img/hoian-2.jpg'] },
-    { when: '10 / 2026', label: 'THE WEEKND & CITY LIGHTS', imgs: ['img/sg-concert.jpg', 'img/sg-marina.jpg'] },
-    { when: '10 / 2026', label: 'VINYL NIGHT', imgs: ['img/vinyl.jpg'] },
+    { when: '02 / 2026', stamp: "'26 02 17", label: 'LUNAR NEW YEAR ERA', imgs: ['img/tet-1.jpg', 'img/tet-2.jpg'] },
+    { when: '05 / 2026', stamp: "'26 05 25", label: 'ISLAND MODE: ON', imgs: ['img/lyson-1.jpg', 'img/lyson-2.jpg'] },
+    { when: '07 / 2026', stamp: "'26 07 18", label: 'HOI AN DIARIES', imgs: ['img/hoian-2.jpg'] },
+    { when: '10 / 2026', stamp: "'26 10 10", label: 'THE WEEKND & CITY LIGHTS', imgs: ['img/sg-concert.jpg', 'img/sg-marina.jpg'] },
+    { when: '10 / 2026', stamp: "'26 10 24", label: 'VINYL NIGHT', imgs: ['img/vinyl.jpg'] },
   ],
 
   minutes: 525600,
@@ -49,6 +49,31 @@ const DATA = {
     note: 'Chúc em tuổi 26 thật nhiều điều đáng mong chờ.',
   },
 
+  // Wishlist 2027 — mặt sau album: mỗi track là một điều chúc
+  wishlist: {
+    title: 'WISHLIST 2027',
+    sub: 'PRE-SAVE · 9 TRACKS',
+    tracks: [
+      ['Ngủ Đủ 8 Tiếng', '3:26', 'Báo thức kêu một lần là dậy, không ai nhắn việc sau 10 giờ tối.'],
+      ['Lương Lên Đều', '2:26', 'Deadline vừa sức, sếp dễ thương, cuối tháng ví vẫn còn dày.'],
+      ['Khỏe Re', '3:01', 'Không ốm vặt, đau lưng chỉ vì đi chơi nhiều quá.'],
+      ['Thêm Vé Máy Bay', '4:12', 'Lý Sơn, Hội An, Singapore mới là mùa một thôi.'],
+      ['Concert Season', '3:45', 'Ghế xịn, sóng khỏe, idol hát đúng bài em thích.'],
+      ['Ăn Gì Cũng Ngon', '2:58', 'Quán mới nào cũng trúng, không bao giờ phải nghĩ trưa nay ăn gì.'],
+      ['Hội Bạn Thân', '3:33', 'Vẫn đủ người cho mọi kèo, dù kèo lên lúc 11 giờ đêm.'],
+      ['Là Chính Mình', '3:10', 'Cứ là Ngân thôi, phiên bản nào cũng ổn.'],
+    ],
+    bonus: ['Bonus Track: Có Anh Trong Credit?', '?:??', 'Chưa phát hành. Tùy em duyệt.'],
+  },
+
+  // Liner notes — vài dòng như tin nhắn
+  linerNotes: [
+    'Năm nay em đi Lý Sơn, Hội An, rồi bay sang Singapore nghe The Weeknd hát tận nơi. Anh thì chủ yếu xem story và thả tim cho đúng giờ.',
+    'Nhìn lại thấy em sống một năm rất đã: đi nhiều, cười nhiều, chụp ảnh cũng đẹp lên trông thấy.',
+    'Tuổi 26 chúc em cứ tiếp tục như vậy, thêm chút bình yên và bớt chút deadline.',
+    'Sinh nhật vui nhé, Ngân.',
+  ],
+
   question: {
     lead: 'Anh có một chuyện hơi tò mò muốn hỏi em.',
     ask: 'Nếu anh muốn tìm hiểu em nhiều hơn, không chỉ đơn thuần là bạn bè, thì em có sẵn lòng cho anh một cơ hội không?',
@@ -76,6 +101,8 @@ const SONG = {
   oot:     { uri: 'spotify:track:2SLwbpExuoBDZBpjfefCtV', at: 60 }, // Out of Time – The Weeknd
   feel:    { uri: 'spotify:track:3dhjNA0jGA8vHBQ1VdD6vV', at: 59 }, // I Feel It Coming – The Weeknd
   eyes:    { uri: 'spotify:track:7szuecWAPwGoV1e5vGu8tl', at: 51 }, // In Your Eyes – The Weeknd
+  cfmf:    { uri: 'spotify:track:22VdIZQfgXJea34mQxlt81', at: 26 }, // Can't Feel My Face – The Weeknd
+  comn:    { uri: 'spotify:track:09mEdoA6zrmBPgTEN5qXmN', at: 51 }, // Call Out My Name – The Weeknd
   kyetya:  { uri: 'spotify:track:0e6fZkLArSmDIHnZcIua7t', at: 61 }, // Không Yêu Em Thì Yêu Ai? – Vũ., Low G
 };
 /* ========================================================= */
@@ -83,51 +110,23 @@ const SONG = {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => Number(n).toLocaleString('vi-VN');
 
-/* ---------- palettes (dark rim → bright core) ---------- */
-const PAL = {
-  coral: ['#6A782E', '#F8715F', '#989CFB', '#CFF6FC', '#67CFD6'],
-  neon:  ['#643837', '#B16254', '#14D66B', '#48A2DC', '#A4DEF8'],
-  lime:  ['#3E3A6D', '#4C4A97', '#A0A0F4', '#7FA83A', '#CCEC74'],
-  crate: ['#3A35B0', '#6F6AF0', '#3FBF7A', '#C9E46A', '#F2B54A'],
-  glow:  ['#3E3A8C', '#F4948C', '#78D8F0', '#A0A0F4', '#DCD8FF'],
-};
-const ACC = { coral: '#F4948C', lime: '#CCEC74', lav: '#A0A0F4' };
+/* ---------- colours (Cherry Film) ---------- */
+const C = { ink: '#17110f', cream: '#f4ede3', cherry: '#d7263d', wine: '#7a1626', blush: '#f6b7c8', night: '#141a4a', electric: '#4c6fff', butter: '#f5d58a' };
+const LIGHT = new Set(['t-cream', 't-blush', 't-butter']);
 
-let uid = 0;
-function topo(pal, pos, seed = 3) {
-  const id = 'w' + (++uid);
-  const rings = pal.map((c, i) => `<circle r="${290 - i * 52}" fill="${c}"/>`).join('');
-  return `<div class="topo" style="${pos}"><div class="pulse">
-    <svg viewBox="-300 -300 600 600" aria-hidden="true">
-      <defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.007" numOctaves="2" seed="${seed}">
-          <animate attributeName="baseFrequency" values="0.006;0.011;0.006" dur="16s" repeatCount="indefinite"/>
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" scale="110"/>
-      </filter></defs>
-      <g filter="url(#${id})">${rings}</g>
-    </svg></div></div>`;
+// soft colour orbs (plain radial gradients, animated with transform only)
+function orbs(...list) {
+  return list.map(([color, x, y, size = 120, b = false]) =>
+    `<div class="orb${b ? ' b' : ''}" style="left:${x}cqw;top:${y}cqh;width:${size}cqw;height:${size}cqw;background:radial-gradient(circle at 50% 50%, ${color} 0%, ${color}00 68%)"></div>`).join('');
 }
-function arcs(color, n = 5) {
-  let s = '';
-  for (let i = 0; i < n; i++) s += `<i style="width:${100 - i * 16}%;height:${150 - i * 24}px;border-color:${color};opacity:${1 - i * .15}"></i>`;
-  return `<div class="arcs">${s}</div>`;
-}
-const corner = {
-  tr: 'top:-80cqw;right:-80cqw',
-  tl: 'top:-80cqw;left:-80cqw',
-  br: 'bottom:-80cqw;right:-80cqw',
-  bl: 'bottom:-80cqw;left:-80cqw',
-  b:  'bottom:-100cqw;left:-25cqw',
-  t:  'top:-100cqw;left:-25cqw',
-};
 
 function momentSlide(m, acc, song) {
   return {
-    acc, dur: m.imgs.length > 1 ? 11000 : 8000, song, cls: 'photo',
+    theme: 't-ink', acc, dur: m.imgs.length > 1 ? 11000 : 8000, song, cls: 'photo',
     html: () => `
       <div class="ph">${m.imgs.map((src, i) => `<img src="${esc(src)}" alt="" class="${i ? '' : 'on'}">`).join('')}</div>
       <div class="ph-shade"></div>
+      <div class="stamp">${esc(m.stamp || '')}</div>
       <div class="label r">${esc(m.when)}</div>
       <div class="disp d2 acc r" style="margin-top:6px">${esc(m.label)}</div>`,
     onIn: el => {
@@ -142,49 +141,49 @@ function momentSlide(m, acc, song) {
 
 /* ---------- slides ---------- */
 const MOMENT_SONGS = [SONG.hddba, SONG.ddce, SONG.die, SONG.blind, SONG.eyes];
-const MOMENT_ACC = [ACC.coral, ACC.lime, ACC.coral, '#78D8F0', ACC.lav];
+const MOMENT_ACC = [C.blush, C.butter, C.blush, '#8fb0ff', C.butter];
 
 const SLIDES = [
   { // cover
-    acc: ACC.lime, dur: 0,
-    bg: () => topo(PAL.lime, corner.b, 4) + topo(PAL.coral, corner.tr, 9),
+    theme: 't-cherry', acc: C.cream, dur: 0,
+    bg: () => orbs([C.wine, -30, 40, 130], [C.blush + 'aa', 30, -25, 110, true]),
     html: () => `
       <div class="label r">Sinh nhật · 2026</div>
       <div class="disp d1 r" style="margin-top:10px">${esc(DATA.cover.title)}</div>
-      <div class="body r" style="margin-top:14px">${esc(DATA.cover.sub)}</div>
-      <button class="cta r" id="start">Mở quà</button>`,
+      <div class="serif r" style="font-size:20px;margin-top:12px">${esc(DATA.cover.sub)}</div>
+      <button class="cta r" id="start">Mở quà</button>
+      <div class="cover-tape"><span>${('HAPPY 26TH · NGÂN MILLO · WRAPPED 2026 · ').repeat(6)}</span></div>`,
   },
   { // birthday 26
-    acc: ACC.coral, dur: 9000, song: SONG.tayto,
-    bg: () => topo(PAL.coral, corner.bl, 7) + topo(PAL.glow, corner.tr, 19),
+    theme: 't-cream', acc: C.cherry, dur: 9000, song: SONG.tayto,
+    bg: () => orbs([C.blush, 20, 45, 120], [C.butter + 'cc', -40, -20, 100, true]),
     html: () => `
       <div class="disp big acc r">${DATA.age}</div>
       <div class="disp d2 r">${esc(DATA.birthday.title)}</div>
-      <div class="body r" style="margin-top:12px">${esc(DATA.birthday.sub)}</div>`,
+      <div class="serif r" style="font-size:19px;line-height:1.35;margin-top:10px">${esc(DATA.birthday.sub)}</div>`,
     onIn: () => setTimeout(() => burst(180), 900),
   },
   { // fireworks
-    acc: ACC.lime, dur: 11000, song: SONG.dltad, cls: 'night bottom',
-    bg: () => topo(PAL.crate, 'bottom:-120cqw;left:-25cqw', 15),
+    theme: 't-night', acc: C.butter, dur: 11000, song: SONG.dltad, cls: 'bottom',
     html: () => `
       <div class="disp d2 r">${esc(DATA.recap.title)}</div>
-      <div class="disp d3 acc r" style="margin-top:12px">${esc(DATA.recap.sub)}</div>`,
+      <div class="serif acc r" style="font-size:22px;margin-top:10px">${esc(DATA.recap.sub)}</div>`,
     onIn: () => fireworks(10500),
   },
   ...DATA.moments.map((m, i) => momentSlide(m, MOMENT_ACC[i % MOMENT_ACC.length], MOMENT_SONGS[i % MOMENT_SONGS.length])),
   { // minutes
-    acc: ACC.lime, dur: 10000, song: SONG.tears,
-    bg: () => arcs(ACC.lime) + topo(PAL.neon, corner.br, 2),
+    theme: 't-blush', acc: C.cherry, dur: 10000, song: SONG.tears, cls: 'minutes',
+    bg: () => orbs([C.cream, 40, 55, 110], [C.cherry + '55', -45, -30, 110, true]),
     html: () => `
-      <div class="disp num acc r count">0</div>
+      <div class="disp num r count">0</div>
       <div class="disp d3 r">PHÚT</div>
-      <div class="body big-body r" style="margin-top:22px">${esc(DATA.minutesText[0])}</div>
-      <div class="disp d3 r" style="margin-top:6px">${esc(DATA.minutesText[1])}</div>`,
+      <div class="body r" style="margin-top:22px;font-size:17px">${esc(DATA.minutesText[0])}</div>
+      <div class="serif r" style="font-size:23px;line-height:1.25;margin-top:6px">${esc(DATA.minutesText[1])}</div>`,
     onIn: el => countUp(el.querySelector('.count'), DATA.minutes, 2200),
   },
   { // top artist trading card
-    acc: ACC.lav, dur: 0, song: SONG.starboy,
-    bg: () => topo(PAL.glow, corner.b, 31),
+    theme: 't-night', acc: C.butter, dur: 0, song: SONG.starboy,
+    bg: () => orbs(['#2a3ad0aa', -30, 50, 130], [C.cherry + '88', 40, -20, 100, true]),
     html: () => `
       <div class="label acc r" style="text-align:center">Top Artist 2026</div>
       <div class="card-wrap pop int">
@@ -197,27 +196,26 @@ const SLIDES = [
             <div><small>Top Fan</small><b>${esc(DATA.card.topFan)}</b></div>
             <div><small>Level</small><b>${DATA.age}</b></div>
           </div>
-          <div class="shine"></div>
         </div>
       </div>
-      <div class="why r">${esc(DATA.card.line)}</div>`,
+      <div class="why serif r">${esc(DATA.card.line)}</div>`,
     onIn: el => holoCard(el.querySelector('.tcard')),
   },
   { // time machine
-    acc: ACC.lime, dur: 9000, song: SONG.oot,
-    bg: () => topo(PAL.lime, corner.tr, 37),
+    theme: 't-butter', acc: C.cherry, dur: 9000, song: SONG.oot,
+    bg: () => orbs([C.cream, 30, 50, 110], [C.blush + 'aa', -40, -25, 100, true]),
     html: () => `
-      <div class="label acc r">Time Machine</div>
+      <div class="label r">Time Machine</div>
       <div class="tm">
         ${DATA.timeMachine.map((t, i, a) => `
-          <div class="yr ${i === a.length - 1 ? 'now' : ''}" style="animation-delay:${0.7 + i * 0.6}s">
+          <div class="yr ${i === a.length - 1 ? 'now' : ''}" style="animation-delay:${0.6 + i * 0.5}s">
             <div class="y">${t.year}</div><div class="w">${esc(t.word)}</div>
           </div>`).join('')}
       </div>`,
   },
-  { // birthday receipt (lời chúc)
-    acc: ACC.lime, dur: 0, song: SONG.feel,
-    bg: () => topo(PAL.lime, corner.b, 47),
+  { // birthday receipt
+    theme: 't-cherry', acc: C.cream, dur: 0, song: SONG.feel,
+    bg: () => orbs([C.wine, -30, 50, 130], [C.blush + '88', 40, -25, 100, true]),
     html: () => {
       const R = DATA.receipt, d = new Date().toLocaleDateString('vi-VN');
       return `
@@ -235,15 +233,41 @@ const SLIDES = [
           ${R.footer.map(f => `<div class="c">${esc(f)}</div>`).join('')}
         </div>
       </div>
-      <div class="note r">${esc(R.note)}<span>— ${esc(DATA.from)}</span></div>`;
+      <div class="hint r">Chạm mép phải · còn quà nữa</div>`;
     },
     onIn: () => setTimeout(() => burst(160), 700),
   },
-  { // the question
-    acc: ACC.coral, dur: 0, song: SONG.kyetya, cls: 'ask',
-    bg: () => topo(PAL.coral, corner.br, 53) + topo(PAL.glow, corner.tl, 59),
+  { // wishlist 2027 — album back cover
+    theme: 't-cream', acc: C.cherry, dur: 0, song: SONG.cfmf,
+    html: () => {
+      const W = DATA.wishlist;
+      const rows = [...W.tracks.map((t, i) => [String(i + 1).padStart(2, '0'), ...t, '']), ['★', ...W.bonus, 'bonus']];
+      return `
+      <div class="wl-head r"><div class="disp">${esc(W.title)}</div><small>${esc(W.sub).replace(' · ', '<br>')}</small></div>
+      <div class="tracks">
+        ${rows.map(([n, t, len, d, cls], i) => `
+          <div class="trk ${cls}" style="animation-delay:${0.5 + i * 0.12}s">
+            <span class="n">${n}</span><span class="t">${esc(t)}</span><span class="len">${esc(len)}</span>
+            <span class="d">${esc(d)}</span>
+          </div>`).join('')}
+      </div>`;
+    },
+  },
+  { // liner notes
+    theme: 't-wine', acc: C.blush, dur: 0, song: SONG.comn,
+    bg: () => orbs([C.cherry + 'aa', 20, 55, 120], [C.night + 'cc', -40, -30, 110, true]),
     html: () => `
-      <div class="disp d3 r">${esc(DATA.question.lead)}</div>
+      <div class="notes pop">
+        <div class="label">Liner Notes</div>
+        ${DATA.linerNotes.map(p => `<p>${esc(p)}</p>`).join('')}
+        <div class="sig">— ${esc(DATA.from)}</div>
+      </div>`,
+  },
+  { // the question
+    theme: 't-wine', acc: C.blush, dur: 0, song: SONG.kyetya, cls: 'ask',
+    bg: () => orbs([C.cherry + 'aa', -30, 55, 130], [C.blush + '55', 35, -25, 100, true]),
+    html: () => `
+      <div class="serif r" style="font-size:22px;line-height:1.25">${esc(DATA.question.lead)}</div>
       <div class="q r">${esc(DATA.question.ask)}</div>
       <div class="choices r">
         ${DATA.question.choices.map(c => `<button class="choice int" data-id="${c.id}">${esc(c.label)}</button>`).join('')}
@@ -254,7 +278,7 @@ const SLIDES = [
         <div class="err" id="err"></div>
       </div>
       <div class="answer">
-        <div class="disp d3 msg"></div>
+        <div class="serif msg" style="font-size:21px;line-height:1.3"></div>
         <div class="row-btns">
           <button class="cta ghost" id="replay">Xem lại từ đầu</button>
           <button class="cta ghost" id="change">Đổi câu trả lời</button>
@@ -280,12 +304,14 @@ function render(i) {
   idx = Math.max(0, Math.min(SLIDES.length - 1, i));
   const s = SLIDES[idx];
   const el = document.createElement('section');
-  el.className = 'slide ' + (s.cls || '');
+  el.className = 'slide ' + (s.theme || '') + ' ' + (s.cls || '');
+  app.classList.toggle('light', LIGHT.has(s.theme));
   el.style.setProperty('--acc', s.acc);
   el.innerHTML = `<div class="bg">${s.bg ? s.bg() : ''}</div>` + s.html();
   el.querySelectorAll('.r').forEach((r, k) => r.style.animationDelay = (0.15 + k * 0.35) + 's');
-  stage.innerHTML = '';
+  const old = [...stage.children];
   stage.appendChild(el);
+  setTimeout(() => old.forEach(o => o.remove()), 480);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
 
   bars.forEach((b, j) => {
@@ -302,17 +328,17 @@ function render(i) {
   }
   if (s.song) Music.play(s.song);
   s.onIn && s.onIn(el);
-  bindButtons();
+  bindButtons(el);
 }
 
 function schedule() { startedAt = Date.now(); timer = setTimeout(() => render(idx + 1), remain); }
 function pause() { if (!SLIDES[idx].dur || app.classList.contains('paused')) return; clearTimeout(timer); remain -= Date.now() - startedAt; app.classList.add('paused'); }
 function resume() { if (!app.classList.contains('paused')) return; app.classList.remove('paused'); schedule(); }
 
-function bindButtons() {
-  const start = document.getElementById('start');
+function bindButtons(el) {
+  const start = el.querySelector('#start');
   if (start) start.onclick = () => render(1);
-  const replay = document.getElementById('replay');
+  const replay = el.querySelector('#replay');
   if (replay) replay.onclick = () => render(1);
 }
 
@@ -412,30 +438,16 @@ function askSlide(el) {
   };
 }
 
-/* ---------- holographic trading card ---------- */
+/* ---------- trading card: CSS wobble when idle, follows finger/mouse when touched ---------- */
 function holoCard(card) {
   if (!card) return;
-  const set = (x, y) => { // x,y in 0..1
-    card.style.setProperty('--ry', ((x - .5) * 28) + 'deg');
-    card.style.setProperty('--rx', ((.5 - y) * 28) + 'deg');
-    card.style.setProperty('--mx', (x * 100) + '%');
-    card.style.setProperty('--my', (y * 100) + '%');
-    card.style.setProperty('--ang', (x * 360) + 'deg');
-  };
+  const set = (x, y) => { card.style.setProperty('--ry', ((x - .5) * 28) + 'deg'); card.style.setProperty('--rx', ((.5 - y) * 28) + 'deg'); };
   card.addEventListener('pointermove', e => {
+    card.classList.add('touch');
     const r = card.getBoundingClientRect();
     set((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
   });
-  card.addEventListener('pointerleave', () => set(.5, .5));
-  let t = 0, active = true;
-  const loop = () => { if (!card.isConnected) return; if (active) { t += .02; set(.5 + Math.sin(t) * .25, .5 + Math.cos(t * .8) * .15); } requestAnimationFrame(loop); };
-  card.addEventListener('pointerenter', () => active = false);
-  card.addEventListener('pointerleave', () => active = true);
-  if (window.DeviceOrientationEvent) addEventListener('deviceorientation', e => {
-    if (!card.isConnected || e.gamma == null) return;
-    active = false; set(.5 + e.gamma / 60, .5 + (e.beta - 45) / 60);
-  });
-  loop();
+  card.addEventListener('pointerleave', () => card.classList.remove('touch'));
 }
 
 /* ---------- confetti + fireworks (one canvas) ---------- */

@@ -534,27 +534,27 @@ function tick() {
 /* ---------- music: one Spotify embed, a song per slide ---------- */
 const Music = (() => {
   const box = document.getElementById('player');
-  let ctrl = null, cur = null, want = null, on = true, playT = null, paused = true, seekFor = null;
+  let ctrl = null, cur = null, want = null, on = true, playT = null, paused = true, seekFor = null, lastSeek = 0, tries = 0;
   const s = document.createElement('script');
   s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true;
   document.head.appendChild(s);
   window.onSpotifyIframeApiReady = api => {
     const first = want || SONG.tayto;
     api.createController(document.getElementById('spot'), { uri: first.uri, width: '100%', height: 80 }, c => {
-      ctrl = c; cur = first.uri; seekFor = first;
+      ctrl = c; cur = first.uri; seekFor = first; tries = 0;
       c.addListener('playback_update', e => {
         const d = e.data;
         paused = d.isPaused;
         // jump to the highlight once the track is actually playing (full track only; previews are 30s)
-        if (seekFor && !d.isPaused && !d.isBuffering && d.duration > 0) {
-          const song = seekFor; seekFor = null;
-          if (d.duration > 35000 && song.at && d.position < song.at * 1000 - 3000) c.seek(song.at);
+        if (seekFor && !d.isPaused && !d.isBuffering && d.duration > 0 && (!d.playingURI || d.playingURI === seekFor.uri)) {
+          if (d.duration <= 35000 || !seekFor.at || d.position >= seekFor.at * 1000 - 3000 || tries >= 6) seekFor = null;
+          else if (Date.now() - lastSeek > 1000) { lastSeek = Date.now(); tries++; c.seek(seekFor.at); }
         }
       });
-      c.addListener('ready', () => { if (want && on) { if (want.uri !== cur) load(want); kickPlay(); } });
+      c.addListener('ready', () => { if (want && on) { if (want.uri !== cur) load(want); if (paused) kickPlay(); } });
     });
   };
-  function load(song) { cur = song.uri; seekFor = song; ctrl.loadUri(song.uri); }
+  function load(song) { cur = song.uri; seekFor = song; tries = 0; lastSeek = Date.now(); ctrl.loadUri(song.uri); }
   function kickPlay() {
     if (!ctrl || !on) return;
     ctrl.play();

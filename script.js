@@ -4,321 +4,269 @@
 const DATA = {
   name: 'Ngân Millo',
   shortName: 'Ngân',
-  age: null,             // ví dụ 20 → slide "Đoán tuổi" sẽ hỏi tuổi thật. Để null = đáp án "Mãi mãi 18"
-  avatar: '',            // ví dụ 'ngan.jpg' (bỏ ảnh vào cùng thư mục). Để trống = 🎂
-  from: 'Hải Anh',       // người gửi
-  fromAvatar: '',        // ảnh người gửi (tùy chọn). Để trống = 🎁
+  age: 26,
+  from: 'Hải Anh',
 
-  // Intro Track: "bài" đầu tiên của năm
-  introTrack: { emoji: '🎆', title: 'Pháo hoa đêm Giao thừa', sub: 'Phát lúc 00:00 · 01/01/2026' },
+  cover: { title: 'NGÂN MILLO WRAPPED 2026', sub: 'Một món quà nhỏ, mở ra xem nhé.' },
+  birthday: { title: 'Happy Birthday Ngân!', sub: 'Chúc em tuổi mới nhiều trải nghiệm hay và ít deadline dí.' },
+  recap: { title: '365 ngày, không thiếu chuyện vui.', sub: 'Cùng tua lại vài khoảnh khắc đáng nhớ nhé.' },
+
+  // Các trang ảnh: chỉ ảnh + một nhãn ngắn. Nhiều ảnh thì tự chuyển qua lại.
+  moments: [
+    { when: '02 / 2026', stamp: "'26 02 17", label: 'LUNAR NEW YEAR ERA', imgs: ['img/tet-1.jpg', 'img/tet-2.jpg'] },
+    { when: '05 / 2026', stamp: "'26 05 25", label: 'ISLAND MODE: ON', imgs: ['img/lyson-1.jpg', 'img/lyson-2.jpg'] },
+    { when: '07 / 2026', stamp: "'26 07 18", label: 'HOI AN DIARIES', imgs: ['img/hoian-2.jpg'] },
+    { when: '10 / 2026', stamp: "'26 10 10", label: 'THE WEEKND & CITY LIGHTS', imgs: ['img/sg-concert.jpg', 'img/sg-marina.jpg'] },
+    { when: '10 / 2026', stamp: "'26 10 24", label: 'VINYL NIGHT', imgs: ['img/vinyl.jpg'] },
+  ],
 
   minutes: 525600,
+  minutesText: ['Một năm có chừng ấy phút.', 'Và có kha khá phút trong đó anh nghĩ đến em.'],
 
-  // Top Song Journey: top 3, số lần phát, lần đầu "nghe"
-  topSongs: [
-    { title: 'Cười không nhặt được mồm', plays: 1204, first: '01/01' },
-    { title: 'Trà sữa full topping', plays: 365, first: '03/01' },
-    { title: 'Ngủ thêm 5 phút nữa thôi', plays: 300, first: '02/01' },
-  ],
+  card: { photo: 'img/vinyl.jpg', topFan: 'Hải Anh', rank: '#1', line: 'Không cần thuật toán, anh tự chọn.' },
 
-  // Top 5 Genres (chạm để nghe "signature sound")
-  genres: ['Dễ thương', 'Hài hước', 'Ăn uống', 'Ngủ nướng', 'Selfie'],
-
-  // Sound Status: 1 trong 6
-  soundStatus: {
-    me: 'Đang yêu… đời',
-    desc: 'Bạn thả tim cho mọi thứ: bài hát mới, quán mới, và cả những ngày bình thường nhất.',
-    all: ['Độc thân vui vẻ', 'Yêu xa', 'Tam giác tình yêu', 'Mới quen', 'Đang yêu… đời', 'Chung thủy'],
-  },
-
-  // Listening Place
-  listeningPlace: {
-    place: 'một quán cà phê nhỏ lúc 4 giờ chiều',
-    desc: 'nắng xiên qua cửa kính, ly trà sữa còn nửa, và ai đó vừa kể chuyện làm bạn cười sặc.',
-    moods: ['Chill', 'Ngọt ngào', 'Ồn ào dễ thương', 'Tràn năng lượng'],
-  },
-
-  // Audio Twin
-  twin: { distance: '1 tin nhắn', shared: 'Cùng mê đồ ngọt và cười to quá mức cần thiết' },
-
-  // Top Artist Trading Card
-  card: { topFan: '100%', hours: '8.760', fans: '#1', why: 'Vì không ai làm năm 2026 vui bằng bạn.' },
-
-  // Time Machine
   timeMachine: [
-    { year: 2024, word: 'Dễ thương' },
-    { year: 2025, word: 'Dễ thương hơn' },
-    { year: 2026, word: 'Dễ thương nhất (chính thức)' },
+    { year: 2024, word: 'New Discovery' },
+    { year: 2025, word: 'Main Character' },
+    { year: 2026, word: 'Premium Edition' },
   ],
 
-  wish: `Chúc Ngân tuổi mới
-luôn xinh đẹp, rạng rỡ và thật nhiều sức khỏe,
-học gì cũng giỏi, làm gì cũng suôn,
-gặp toàn người tốt, ăn gì cũng ngon mà không lo tăng cân 😆
+  // Lời chúc in dạng hóa đơn
+  receipt: {
+    store: 'NGAN MILLO STORE',
+    title: 'BIRTHDAY RECEIPT',
+    items: [
+      ['Tuổi mới', '+26'],
+      ['Niềm vui', 'Unlimited'],
+      ['Sức khỏe', 'Full bar'],
+      ['Chuyến đi', 'More, please'],
+      ['Kỷ niệm', 'Unforgettable'],
+      ['May mắn', 'x100'],
+      ['Người thương quý', 'Always nearby'],
+    ],
+    total: ['TỔNG', 'HAPPY 26'],
+    footer: ['THANK YOU FOR EXISTING.', 'SEE YOU IN 2027!'],
+    note: 'Chúc em tuổi 26 thật nhiều điều đáng mong chờ.',
+  },
 
-Mong playlist năm nay của bạn
-toàn bài vui, không có bài nào buồn.
+  // Wishlist 2027 — mặt sau album: mỗi track là một điều chúc
+  wishlist: {
+    title: 'WISHLIST 2027',
+    sub: 'PRE-SAVE · 8 + 1 TRACKS',
+    tracks: [
+      ['Ngủ Ngon Nhé', '3:26', 'Ngủ đủ giấc, dậy không cần thương lượng với chiếc báo thức.'],
+      ['Main Character', '3:48', 'Công việc thuận lợi, deadline biết điều và sếp luôn dễ tính.'],
+      ['Full Pin', '4:02', 'Sức khỏe ổn định, năng lượng lúc nào cũng đầy pin.'],
+      ['Next Destination', '3:51', 'Thêm nhiều chuyến đi hay, thêm những nơi đáng để nhớ.'],
+      ['One More Song', '4:16', 'Sớm có thêm concert xịn, hát khản giọng vẫn thấy đáng tiền.'],
+      ['Good Taste', '3:32', 'Ăn ngon, uống ngon, tìm được nhiều quán hợp gu.'],
+      ['Good Company', '3:45', 'Luôn có những người bạn chân thành, vui vẻ và đáng tin.'],
+      ['Just Be You', '3:59', 'Ngày càng hiểu mình muốn gì, thích gì và xứng đáng với gì.'],
+    ],
+    bonus: ['Bonus: See You Around', '3:08', 'Mong năm tới có vài cuộc hẹn tình cờ mà không cần tình cờ lắm.'],
+  },
 
-Happy Birthday! 🎂💖`,
+  question: {
+    lead: 'Anh có một chuyện hơi tò mò muốn hỏi em.',
+    ask: 'Nếu anh muốn tìm hiểu em nhiều hơn, không chỉ đơn thuần là bạn bè, thì em có sẵn lòng cho anh một cơ hội không?',
+    choices: [
+      { id: 'yes', label: 'Có, mình thử tìm hiểu nhé.', reply: 'Vậy mình bắt đầu từ từ nhé. Anh rất vui vì em đồng ý.' },
+      { id: 'no', label: 'Chắc là chưa, anh nhé.', reply: 'Anh hiểu mà. Cảm ơn em đã thành thật. Mình cứ thoải mái như trước nhé.' },
+    ],
+  },
+};
+
+// Câu trả lời được gửi về app ntfy (đăng ký đúng tên topic này trong app ntfy để nhận thông báo)
+const NOTIFY_TOPIC = 'ngan-wr26-8e8004adac1fa2c139ec';
+
+// Mỗi slide một bài (Spotify), at = giây bắt đầu đoạn hay nhất (điệp khúc).
+// Đã đăng nhập Spotify trên trình duyệt: phát cả bài, tự tua tới `at`. Chưa đăng nhập: Spotify chỉ cho nghe preview 30 giây (không tua được).
+const SONG = {
+  tayto:   { uri: 'spotify:track:41aMYNen9G7uUbqLfV65cF', at: 138 }, // Tay To – Rapital, RPT MCK, Phongkhin
+  dltad:   { uri: 'spotify:track:31VNCmwspR7nVJ6kruUuJt', at: 59 }, // Đừng Làm Trái Tim Anh Đau – Sơn Tùng M-TP
+  hddba:   { uri: 'spotify:track:6qDzk36tXJDLqHCSlmb885', at: 55 }, // hãy đến đây bên anh trong một chiều mùa thu – Dangrangto, DONAL
+  ddce:    { uri: 'spotify:track:2HEd2fkMbbIclpv8pYvWW0', at: 103 }, // để dành cho em – Dangrangto, DONAL
+  die:     { uri: 'spotify:track:2LBqCSwhJGcFQeTHMVGwy3', at: 85 }, // Die For You – The Weeknd
+  blind:   { uri: 'spotify:track:0VjIjW4GlUZAMYd2vXMi3b', at: 53 }, // Blinding Lights – The Weeknd
+  tears:   { uri: 'spotify:track:5QO79kh1waicV47BqGRL3g', at: 66 }, // Save Your Tears – The Weeknd
+  starboy: { uri: 'spotify:track:7MXVkk9YMctZqd1Srtv4MB', at: 41 }, // Starboy – The Weeknd
+  oot:     { uri: 'spotify:track:2SLwbpExuoBDZBpjfefCtV', at: 60 }, // Out of Time – The Weeknd
+  feel:    { uri: 'spotify:track:3dhjNA0jGA8vHBQ1VdD6vV', at: 59 }, // I Feel It Coming – The Weeknd
+  eyes:    { uri: 'spotify:track:7szuecWAPwGoV1e5vGu8tl', at: 51 }, // In Your Eyes – The Weeknd
+  cfmf:    { uri: 'spotify:track:22VdIZQfgXJea34mQxlt81', at: 26 }, // Can't Feel My Face – The Weeknd
+  comn:    { uri: 'spotify:track:09mEdoA6zrmBPgTEN5qXmN', at: 51 }, // Call Out My Name – The Weeknd
+  kyetya:  { uri: 'spotify:track:0e6fZkLArSmDIHnZcIua7t', at: 61 }, // Không Yêu Em Thì Yêu Ai? – Vũ., Low G
 };
 /* ========================================================= */
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const img = (src, fallback) => src ? `<img src="${esc(src)}" alt="">` : fallback;
 const fmt = n => Number(n).toLocaleString('vi-VN');
 
-/* ---------- palettes (dark rim → bright core) ---------- */
-const PAL = {
-  coral: ['#6A782E', '#F8715F', '#989CFB', '#CFF6FC', '#67CFD6'],
-  neon:  ['#643837', '#B16254', '#14D66B', '#48A2DC', '#A4DEF8'],
-  lime:  ['#3E3A6D', '#4C4A97', '#A0A0F4', '#7FA83A', '#CCEC74'],
-  crate: ['#3A35B0', '#6F6AF0', '#3FBF7A', '#C9E46A', '#F2B54A'],
-  glow:  ['#3E3A8C', '#F4948C', '#78D8F0', '#A0A0F4', '#DCD8FF'],
-};
-const ACC = { coral: '#F4948C', lime: '#CCEC74', lav: '#A0A0F4' };
+/* ---------- colours (Cherry Film) ---------- */
+const C = { ink: '#17110f', cream: '#f4ede3', cherry: '#2b5fb4', wine: '#10224a', blush: '#f6b7c8', night: '#141a4a', electric: '#4c6fff', butter: '#f5d58a' };
+const LIGHT = new Set(['t-cream', 't-blush', 't-butter']);
 
-let uid = 0;
-function topo(pal, pos, seed = 3) {
-  const id = 'w' + (++uid);
-  const rings = pal.map((c, i) => `<circle r="${290 - i * 52}" fill="${c}"/>`).join('');
-  return `<div class="topo" style="${pos}"><div class="pulse">
-    <svg viewBox="-300 -300 600 600" aria-hidden="true">
-      <defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.007" numOctaves="2" seed="${seed}">
-          <animate attributeName="baseFrequency" values="0.006;0.011;0.006" dur="16s" repeatCount="indefinite"/>
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" scale="110"/>
-      </filter></defs>
-      <g filter="url(#${id})">${rings}</g>
-    </svg></div></div>`;
+// soft colour orbs (plain radial gradients, animated with transform only)
+function orbs(...list) {
+  return list.map(([color, x, y, size = 120, b = false]) =>
+    `<div class="orb${b ? ' b' : ''}" style="left:${x}cqw;top:${y}cqh;width:${size}cqw;height:${size}cqw;background:radial-gradient(circle at 50% 50%, ${color} 0%, ${color}00 68%)"></div>`).join('');
 }
-function arcs(color, n = 5) {
-  let s = '';
-  for (let i = 0; i < n; i++) s += `<i style="width:${100 - i * 16}%;height:${150 - i * 24}px;border-color:${color};opacity:${1 - i * .15}"></i>`;
-  return `<div class="arcs">${s}</div>`;
+
+function momentSlide(m, acc, song) {
+  return {
+    theme: 't-ink', acc, dur: m.imgs.length > 1 ? 11000 : 8000, song, cls: 'photo',
+    html: () => `
+      <div class="ph">${m.imgs.map((src, i) => `<img src="${esc(src)}" alt="" class="${i ? '' : 'on'}">`).join('')}</div>
+      <div class="ph-shade"></div>
+      <div class="stamp">${esc(m.stamp || '')}</div>
+      <div class="label r">${esc(m.when)}</div>
+      <div class="disp d2 acc r" style="margin-top:6px">${esc(m.label)}</div>`,
+    onIn: el => {
+      const imgs = [...el.querySelectorAll('.ph img')];
+      if (imgs.length < 2) return;
+      let k = 0;
+      const step = () => { if (!el.isConnected) return; imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); setTimeout(step, 5000); };
+      setTimeout(step, 5000);
+    },
+  };
 }
-const corner = {
-  tr: 'top:-80cqw;right:-80cqw',
-  tl: 'top:-80cqw;left:-80cqw',
-  br: 'bottom:-80cqw;right:-80cqw',
-  bl: 'bottom:-80cqw;left:-80cqw',
-  b:  'bottom:-100cqw;left:-25cqw',
-  t:  'top:-100cqw;left:-25cqw',
-};
 
 /* ---------- slides ---------- */
+const MOMENT_SONGS = [SONG.hddba, SONG.ddce, SONG.die, SONG.blind, SONG.eyes];
+const MOMENT_ACC = [C.blush, C.butter, C.blush, '#8fb0ff', C.butter];
+
 const SLIDES = [
-  { // 0 cover
-    acc: ACC.lime, dur: 0,
-    bg: () => topo(PAL.lime, corner.b, 4) + topo(PAL.coral, corner.tr, 9),
+  { // cover
+    theme: 't-cherry', acc: C.cream, dur: 0,
+    bg: () => orbs([C.wine, -30, 40, 130], [C.blush + 'aa', 30, -25, 110, true]),
     html: () => `
       <div class="label r">Sinh nhật · 2026</div>
-      <div class="disp d1 r" style="margin-top:10px">${esc(DATA.name)}, năm 2026 của bạn đã được gói lại.</div>
-      <div class="body r" style="margin-top:14px">Bật âm thanh lên nhé 🔊</div>
-      <button class="cta r" id="start">Mở quà</button>`,
+      <div class="disp d1 r" style="margin-top:10px">${esc(DATA.cover.title)}</div>
+      <div class="serif r" style="font-size:20px;margin-top:12px">${esc(DATA.cover.sub)}</div>
+      <button class="cta r" id="start">Mở quà</button>
+      <div class="cover-tape"><span>${('HAPPY 26TH · NGÂN MILLO · WRAPPED 2026 · ').repeat(6)}</span></div>`,
   },
-  { // 1 intro track
-    acc: ACC.coral, dur: 7000,
-    bg: () => topo(PAL.coral, corner.bl, 7),
+  { // birthday 26
+    theme: 't-cream', acc: C.cherry, dur: 9000, song: SONG.tayto,
+    bg: () => orbs([C.blush, 20, 45, 120], [C.butter + 'cc', -40, -20, 100, true]),
     html: () => `
-      <div class="label acc r">Intro Track</div>
-      <div class="disp d2 r" style="margin-top:10px">Mọi thứ bắt đầu từ đây.</div>
-      <div class="body r" style="margin-top:10px">Khoảnh khắc đầu tiên bạn “phát” trong năm 2026:</div>
-      <div class="track-card r">
-        <div class="art">${DATA.introTrack.emoji}</div>
-        <div><div class="t">${esc(DATA.introTrack.title)}</div><div class="s">${esc(DATA.introTrack.sub)}</div></div>
-        <div class="eq"><i></i><i></i><i></i><i></i></div>
-      </div>`,
+      <div class="disp big acc r">${DATA.age}</div>
+      <div class="disp d2 r">${esc(DATA.birthday.title)}</div>
+      <div class="serif r" style="font-size:19px;line-height:1.35;margin-top:10px">${esc(DATA.birthday.sub)}</div>`,
+    onIn: () => setTimeout(() => burst(180), 900),
   },
-  { // 2 minutes
-    acc: ACC.lime, dur: 7000,
-    bg: () => arcs(ACC.lime) + topo(PAL.neon, corner.br, 2),
+  { // fireworks
+    theme: 't-night', acc: C.butter, dur: 11000, song: SONG.dltad, cls: 'bottom',
     html: () => `
-      <div class="label r">Năm nay bạn đã tỏa sáng</div>
-      <div class="disp num acc r count">0</div>
-      <div class="disp d3 r">phút.</div>
-      <div class="body r" style="margin-top:14px">Không nghỉ phút nào. Top 0,001% người rạng rỡ nhất hành tinh.</div>`,
+      <div class="disp d2 r">${esc(DATA.recap.title)}</div>
+      <div class="serif acc r" style="font-size:22px;margin-top:10px">${esc(DATA.recap.sub)}</div>`,
+    onIn: () => fireworks(10500),
+  },
+  ...DATA.moments.map((m, i) => momentSlide(m, MOMENT_ACC[i % MOMENT_ACC.length], MOMENT_SONGS[i % MOMENT_SONGS.length])),
+  { // minutes
+    theme: 't-blush', acc: C.cherry, dur: 10000, song: SONG.tears, cls: 'minutes',
+    bg: () => orbs([C.cream, 40, 55, 110], [C.cherry + '55', -45, -30, 110, true]),
+    html: () => `
+      <div class="disp num r count">0</div>
+      <div class="disp d3 r">PHÚT</div>
+      <div class="body r" style="margin-top:22px;font-size:17px">${esc(DATA.minutesText[0])}</div>
+      <div class="serif r" style="font-size:23px;line-height:1.25;margin-top:6px">${esc(DATA.minutesText[1])}</div>`,
     onIn: el => countUp(el.querySelector('.count'), DATA.minutes, 2200),
   },
-  { // 3 top song journey
-    acc: ACC.lav, dur: 9000,
-    bg: () => topo(PAL.glow, corner.tr, 11),
+  { // top artist trading card
+    theme: 't-night', acc: C.butter, dur: 0, song: SONG.starboy,
+    bg: () => orbs(['#2a3ad0aa', -30, 50, 130], [C.cherry + '88', 40, -20, 100, true]),
     html: () => `
-      <div class="label acc r">Top Song Journey</div>
-      <div class="disp d2 r" style="margin-top:8px">3 thứ bạn phát đi phát lại nhiều nhất.</div>
-      <div class="journey">
-        ${DATA.topSongs.map((s, i) => `
-          <div class="jrow" style="animation-delay:${0.9 + i * 0.35}s">
-            <span class="disp rk">${i + 1}</span>
-            <span><div class="t">${esc(s.title)}</div><div class="s">Lần đầu: ${esc(s.first)}</div></span>
-            <span class="pl">${fmt(s.plays)}<small>lượt phát</small></span>
-          </div>`).join('')}
-      </div>`,
-  },
-  { // 4 top 5 genres
-    acc: ACC.coral, dur: 0,
-    bg: () => topo(PAL.coral, corner.br, 5),
-    html: () => `
-      <div class="label acc r">Top 5 Genres</div>
-      <div class="disp d2 r" style="margin-top:8px">Thể loại làm nên ${esc(DATA.shortName)}.</div>
-      <div class="genres">
-        ${DATA.genres.slice(0, 5).map((g, i) => `
-          <button class="genre int" data-i="${i}" style="animation-delay:${0.8 + i * 0.25}s">
-            <span class="fillbar" data-w="${100 - i * 16}"></span>
-            <span class="disp rk">${i + 1}</span><span class="n">${esc(g)}</span><span class="ic">▶</span>
-          </button>`).join('')}
-      </div>
-      <div class="hint r">Chạm vào để nghe · chạm mép phải để tiếp</div>`,
-    onIn: el => {
-      setTimeout(() => el.querySelectorAll('.fillbar').forEach(b => b.style.width = b.dataset.w + '%'), 1600);
-      el.querySelectorAll('.genre').forEach(b => b.onclick = () => {
-        el.querySelectorAll('.genre').forEach(x => x.classList.remove('on'));
-        b.classList.add('on');
-        Music.signature(+b.dataset.i);
-      });
-    },
-  },
-  { // 5 sound status
-    acc: ACC.lav, dur: 9000,
-    bg: () => topo(PAL.lime, corner.tl, 13),
-    html: () => `
-      <div class="label acc r">Sound Status</div>
-      <svg class="status-illu r" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="56" fill="#3E3A8C"/>
-        <path d="M60 92 C 20 66, 26 30, 48 30 C 56 30, 60 38, 60 42 C 60 38, 64 30, 72 30 C 94 30, 100 66, 60 92Z" fill="#F4948C"/>
-        <circle cx="60" cy="60" r="56" fill="none" stroke="#CCEC74" stroke-width="3" stroke-dasharray="4 7"/>
-      </svg>
-      <div class="disp d1 r">${esc(DATA.soundStatus.me)}</div>
-      <div class="body r" style="margin-top:12px">${esc(DATA.soundStatus.desc)}</div>
-      <div class="statuses r">${DATA.soundStatus.all.map(s => `<span class="${s === DATA.soundStatus.me ? 'me' : ''}">${esc(s)}</span>`).join('')}</div>`,
-  },
-  { // 6 listening place
-    acc: ACC.lime, dur: 9000,
-    bg: () => topo(PAL.crate, corner.t, 21),
-    cls: 'bottom',
-    html: () => `
-      <div class="label acc r">Listening Place</div>
-      <div class="disp d3 r" style="margin-top:8px">Nếu năm 2026 của bạn là một nơi chốn, nó sẽ là…</div>
-      <div class="disp d1 acc r" style="margin-top:12px">${esc(DATA.listeningPlace.place)}</div>
-      <div class="body r" style="margin-top:12px">${esc(DATA.listeningPlace.desc)}</div>
-      <div class="chips r">${DATA.listeningPlace.moods.map(m => `<span>${esc(m)}</span>`).join('')}</div>`,
-  },
-  { // 7 listening age (guess first)
-    acc: ACC.coral, dur: 0,
-    bg: () => arcs(ACC.coral, 4) + topo(PAL.coral, corner.bl, 17),
-    html: () => {
-      const answer = DATA.age ? String(DATA.age) : 'Mãi mãi 18';
-      const opts = DATA.age ? [DATA.age - 2, DATA.age, DATA.age + 3].map(String) : ['17', 'Mãi mãi 18', '25'];
-      return `
-      <div class="label acc r">Listening Age</div>
-      <div class="disp d2 r" style="margin-top:8px">Đoán xem, hôm nay ${esc(DATA.shortName)} bước sang tuổi mấy?</div>
-      <div class="guesses r">${opts.map(o => `<button class="guess int" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div>
-      <div class="reveal" data-answer="${esc(answer)}">
-        <div class="disp d3 msg"></div>
-        <div class="hint">Chạm mép phải để tiếp</div>
-      </div>`;
-    },
-    onIn: el => {
-      const rv = el.querySelector('.reveal'), ans = rv.dataset.answer;
-      el.querySelectorAll('.guess').forEach(b => b.onclick = () => {
-        if (rv.classList.contains('show')) return;
-        el.querySelectorAll('.guess').forEach(x => x.classList.add(x.dataset.a === ans ? 'right' : 'wrong'));
-        rv.querySelector('.msg').textContent = b.dataset.a === ans ? 'Chuẩn luôn! 🎉 Chúc mừng tuổi mới!' : `Sai rồi 😝 Là ${ans} nhé. Chúc mừng tuổi mới!`;
-        rv.classList.add('show');
-        burst(200);
-      });
-    },
-  },
-  { // 8 audio twin
-    acc: ACC.lime, dur: 8000,
-    bg: () => topo(PAL.neon, corner.tr, 25),
-    html: () => `
-      <div class="label acc r">Audio Twin</div>
-      <div class="twins r">
-        <div class="av" style="background:${ACC.coral}">${img(DATA.avatar, '🎂')}</div>
-        <div class="av" style="background:${ACC.lav}">${img(DATA.fromAvatar, '🎁')}</div>
-      </div>
-      <span class="match r">Hợp gu 99%</span>
-      <div class="disp d2 r">Audio Twin của bạn là ${esc(DATA.from)}.</div>
-      <div class="body r" style="margin-top:10px">Ở cách bạn đúng ${esc(DATA.twin.distance)}. ${esc(DATA.twin.shared)}.</div>`,
-  },
-  { // 9 top artist trading card
-    acc: ACC.lav, dur: 0,
-    bg: () => topo(PAL.glow, corner.b, 31),
-    html: () => `
-      <div class="label acc r" style="text-align:center">Top Artist Trading Card</div>
+      <div class="label acc r" style="text-align:center">Top Artist 2026</div>
       <div class="card-wrap pop int">
         <div class="tcard">
           <div class="foil"></div>
-          <div class="top"><span>WRAPPED '26</span><span class="rank">#1 CỦA NĂM</span></div>
-          <div class="photo">${img(DATA.avatar, '🎂')}</div>
+          <div class="top"><span>WRAPPED '26</span><span class="rank">${esc(DATA.card.rank)} ARTIST</span></div>
+          <div class="photo"><img src="${esc(DATA.card.photo)}" alt=""></div>
           <div class="nm">${esc(DATA.name)}</div>
           <div class="stats">
             <div><small>Top Fan</small><b>${esc(DATA.card.topFan)}</b></div>
-            <div><small>Giờ bên nhau</small><b>${esc(DATA.card.hours)}</b></div>
+            <div><small>Level</small><b>${DATA.age}</b></div>
           </div>
-          <div class="shine"></div>
         </div>
       </div>
-      <div class="why r">${esc(DATA.card.why)}</div>
-      <div class="hint r" style="text-align:center">Nghiêng / rê chuột lên thẻ ✨</div>`,
+      <div class="why serif r">${esc(DATA.card.line)}</div>`,
     onIn: el => holoCard(el.querySelector('.tcard')),
   },
-  { // 10 time machine
-    acc: ACC.lime, dur: 8000,
-    bg: () => topo(PAL.lime, corner.tr, 37),
+  { // time machine
+    theme: 't-butter', acc: C.cherry, dur: 9000, song: SONG.oot,
+    bg: () => orbs([C.cream, 30, 50, 110], [C.blush + 'aa', -40, -25, 100, true]),
     html: () => `
-      <div class="label acc r">Time Machine</div>
-      <div class="disp d2 r" style="margin-top:8px">Nhìn lại hành trình của ${esc(DATA.shortName)}.</div>
+      <div class="label r">Time Machine</div>
       <div class="tm">
         ${DATA.timeMachine.map((t, i, a) => `
-          <div class="yr ${i === a.length - 1 ? 'now' : ''}" style="animation-delay:${0.9 + i * 0.6}s">
+          <div class="yr ${i === a.length - 1 ? 'now' : ''}" style="animation-delay:${0.6 + i * 0.5}s">
             <div class="y">${t.year}</div><div class="w">${esc(t.word)}</div>
           </div>`).join('')}
       </div>`,
   },
-  { // 11 wish
-    acc: ACC.coral, dur: 15000,
-    bg: () => topo(PAL.coral, corner.br, 41) + topo(PAL.glow, corner.tl, 43),
-    html: () => `
-      <div class="label acc r">Lời chúc 💌</div>
-      <div class="sp"></div>
-      <div class="letter r">${esc(DATA.wish)}</div>
-      <div class="sign r">— ${esc(DATA.from)}</div>`,
-    onIn: () => setTimeout(() => burst(160), 1200),
-  },
-  { // 12 listening receipt
-    acc: ACC.lime, dur: 0,
-    bg: () => topo(PAL.lime, corner.b, 47),
+  { // birthday receipt
+    theme: 't-cherry', acc: C.cream, dur: 0, song: SONG.feel,
+    bg: () => orbs([C.wine, -30, 50, 130], [C.blush + '88', 40, -25, 100, true]),
     html: () => {
-      const d = new Date().toLocaleDateString('vi-VN');
+      const R = DATA.receipt, d = new Date().toLocaleDateString('vi-VN');
       return `
       <div class="receipt-wrap pop">
         <div class="receipt">
-          <h3>LISTENING RECEIPT</h3>
-          <div class="c" style="margin-top:6px">${esc(DATA.name.toUpperCase())} · ${d}</div>
+          <div class="c">${esc(R.store)}</div>
+          <h3 style="margin-top:4px">${esc(R.title)}</h3>
+          <div class="c" style="margin-top:6px">${d}</div>
           <hr>
-          <div class="ln"><span>Phút tỏa sáng</span><span>${fmt(DATA.minutes)}</span></div>
-          <div class="ln"><span>Intro track</span><span>${esc(DATA.introTrack.emoji)}</span></div>
+          ${R.items.map(([k, v], i) => `<div class="ln"><span>${String(i + 1).padStart(2, '0')}. ${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
           <hr>
-          ${DATA.topSongs.map((s, i) => `<div class="ln"><span>${i + 1}. ${esc(s.title)}</span><span>x${fmt(s.plays)}</span></div>`).join('')}
+          <div class="ln tot"><span>${esc(R.total[0])}</span><span>${esc(R.total[1])}</span></div>
           <hr>
-          <div class="ln"><span>Thể loại #1</span><span>${esc(DATA.genres[0])}</span></div>
-          <div class="ln"><span>Sound status</span><span>${esc(DATA.soundStatus.me)}</span></div>
-          <div class="ln"><span>Tuổi mới</span><span>${DATA.age ? DATA.age : '18 mãi mãi'}</span></div>
-          <div class="ln"><span>Lời chúc kèm theo</span><span>∞</span></div>
-          <hr>
-          <div class="ln tot"><span>TỔNG CỘNG</span><span>VÔ GIÁ</span></div>
           <div class="barcode"></div>
-          <div class="c">HAPPY BIRTHDAY 🎂 CẢM ƠN ĐÃ “NGHE”</div>
+          ${R.footer.map(f => `<div class="c">${esc(f)}</div>`).join('')}
         </div>
       </div>
-      <div class="row-btns r">
-        <button class="cta" id="share">Chia sẻ</button>
-        <button class="cta ghost" id="replay">Xem lại</button>
+      <div class="hint r">Chạm mép phải · còn quà nữa</div>`;
+    },
+    onIn: () => setTimeout(() => burst(160), 700),
+  },
+  { // wishlist 2027 — album back cover
+    theme: 't-cream', acc: C.cherry, dur: 0, song: SONG.cfmf,
+    html: () => {
+      const W = DATA.wishlist;
+      const rows = [...W.tracks.map((t, i) => [String(i + 1).padStart(2, '0'), ...t, '']), ['★', ...W.bonus, 'bonus']];
+      return `
+      <div class="wl-head r"><div class="disp">${esc(W.title)}</div><small>${esc(W.sub).replace(' · ', '<br>')}</small></div>
+      <div class="tracks">
+        ${rows.map(([n, t, len, d, cls], i) => `
+          <div class="trk ${cls}" style="animation-delay:${0.5 + i * 0.12}s">
+            <span class="n">${n}</span><span class="t">${esc(t)}</span><span class="len">${esc(len)}</span>
+            <span class="d">${esc(d)}</span>
+          </div>`).join('')}
       </div>`;
     },
-    onIn: () => setTimeout(() => burst(240), 500),
+  },
+  { // the question
+    theme: 't-wine', acc: C.blush, dur: 0, song: SONG.kyetya, cls: 'ask',
+    bg: () => orbs([C.cherry + 'aa', -30, 55, 130], [C.blush + '55', 35, -25, 100, true]),
+    html: () => `
+      <div class="serif r" style="font-size:22px;line-height:1.25">${esc(DATA.question.lead)}</div>
+      <div class="q r">${esc(DATA.question.ask)}</div>
+      <div class="choices r">
+        ${DATA.question.choices.map(c => `<button class="choice int" data-id="${c.id}">${esc(c.label)}</button>`).join('')}
+      </div>
+      <div class="compose">
+        <textarea id="note" class="int" maxlength="400" rows="2" placeholder="Gửi kèm vài dòng (không bắt buộc)"></textarea>
+        <button class="cta" id="send">Gửi câu trả lời</button>
+        <div class="err" id="err"></div>
+      </div>
+      <div class="answer">
+        <div class="serif msg" style="font-size:21px;line-height:1.3"></div>
+        <div class="row-btns">
+          <button class="cta ghost" id="replay">Xem lại từ đầu</button>
+          <button class="cta ghost" id="change">Đổi câu trả lời</button>
+        </div>
+      </div>`,
+    onIn: el => askSlide(el),
   },
 ];
 
@@ -333,16 +281,19 @@ const bars = [...barsEl.children];
 
 function render(i) {
   clearTimeout(timer);
+  fwStop();
   app.classList.remove('paused');
   idx = Math.max(0, Math.min(SLIDES.length - 1, i));
   const s = SLIDES[idx];
   const el = document.createElement('section');
-  el.className = 'slide ' + (s.cls || '');
+  el.className = 'slide ' + (s.theme || '') + ' ' + (s.cls || '');
+  app.classList.toggle('light', LIGHT.has(s.theme));
   el.style.setProperty('--acc', s.acc);
   el.innerHTML = `<div class="bg">${s.bg ? s.bg() : ''}</div>` + s.html();
   el.querySelectorAll('.r').forEach((r, k) => r.style.animationDelay = (0.15 + k * 0.35) + 's');
-  stage.innerHTML = '';
+  const old = [...stage.children];
   stage.appendChild(el);
+  setTimeout(() => old.forEach(o => o.remove()), 480);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
 
   bars.forEach((b, j) => {
@@ -357,33 +308,27 @@ function render(i) {
   } else if (idx > 0) {
     bars[idx].classList.add('wait');
   }
+  if (s.song) Music.play(s.song);
   s.onIn && s.onIn(el);
-  bindButtons();
+  bindButtons(el);
 }
 
 function schedule() { startedAt = Date.now(); timer = setTimeout(() => render(idx + 1), remain); }
 function pause() { if (!SLIDES[idx].dur || app.classList.contains('paused')) return; clearTimeout(timer); remain -= Date.now() - startedAt; app.classList.add('paused'); }
 function resume() { if (!app.classList.contains('paused')) return; app.classList.remove('paused'); schedule(); }
 
-function bindButtons() {
-  const start = document.getElementById('start');
-  if (start) start.onclick = () => { Music.start(); render(1); };
-  const replay = document.getElementById('replay');
+function bindButtons(el) {
+  const start = el.querySelector('#start');
+  if (start) start.onclick = () => render(1);
+  const replay = el.querySelector('#replay');
   if (replay) replay.onclick = () => render(1);
-  const share = document.getElementById('share');
-  if (share) share.onclick = async () => {
-    const data = { title: document.title, text: `Wrapped sinh nhật của ${DATA.name} 🎂`, url: location.href };
-    try {
-      if (navigator.share) await navigator.share(data);
-      else { await navigator.clipboard.writeText(location.href); share.textContent = 'Đã copy link ✓'; }
-    } catch (e) { /* cancelled */ }
-  };
 }
 
 // tap left/right, hold to pause — ignores buttons & interactive bits
+const INTERACTIVE = 'button, .int, a, textarea, input';
 let holdT = null, held = false, downOK = false;
 app.addEventListener('pointerdown', e => {
-  downOK = !(idx === 0 || e.target.closest('button, .int, a'));
+  downOK = !(idx === 0 || e.target.closest(INTERACTIVE) || e.target.closest('#player'));
   if (!downOK) return;
   held = false;
   holdT = setTimeout(() => { held = true; pause(); }, 220);
@@ -399,7 +344,7 @@ app.addEventListener('pointerup', e => {
 });
 app.addEventListener('pointercancel', () => { clearTimeout(holdT); if (held) resume(); downOK = false; });
 document.addEventListener('keydown', e => {
-  if (idx === 0) return;
+  if (idx === 0 || e.target.closest && e.target.closest('textarea, input')) return;
   if (e.key === 'ArrowRight' || e.key === ' ') render(idx + 1);
   if (e.key === 'ArrowLeft') render(idx - 1);
 });
@@ -414,112 +359,191 @@ function countUp(el, to, ms) {
   requestAnimationFrame(step);
 }
 
-/* ---------- holographic trading card ---------- */
+/* ---------- the question: pick → (note) → send to ntfy ---------- */
+const ANSWER_KEY = 'ngan-wrapped-answer';
+function askSlide(el) {
+  const choices = [...el.querySelectorAll('.choice')];
+  const compose = el.querySelector('.compose'), answer = el.querySelector('.answer');
+  const send = el.querySelector('#send'), note = el.querySelector('#note'), err = el.querySelector('#err');
+  let picked = null;
+
+  const showAnswer = id => {
+    const c = DATA.question.choices.find(x => x.id === id);
+    choices.forEach(b => { b.disabled = true; b.classList.toggle('on', b.dataset.id === id); b.classList.toggle('off', b.dataset.id !== id); });
+    compose.classList.remove('show');
+    answer.querySelector('.msg').textContent = c ? c.reply : '';
+    answer.classList.add('show');
+    if (id === 'yes') burst(220);
+  };
+
+  const saved = (() => { try { return JSON.parse(localStorage.getItem(ANSWER_KEY)); } catch (e) { return null; } })();
+  if (saved && saved.id) showAnswer(saved.id);
+
+  choices.forEach(b => b.onclick = () => {
+    picked = b.dataset.id;
+    choices.forEach(x => x.classList.toggle('on', x === b));
+    compose.classList.add('show');
+    err.textContent = '';
+  });
+
+  send.onclick = async () => {
+    if (!picked) return;
+    const c = DATA.question.choices.find(x => x.id === picked);
+    send.disabled = true; send.textContent = 'Đang gửi…'; err.textContent = '';
+    const text = note.value.trim();
+    try {
+      const res = await fetch('https://ntfy.sh/', {
+        method: 'POST',
+        body: JSON.stringify({
+          topic: NOTIFY_TOPIC,
+          title: `${DATA.shortName} đã trả lời`,
+          message: `${c.label}${text ? `\n\nLời nhắn: ${text}` : ''}\n\n${new Date().toLocaleString('vi-VN')}`,
+          tags: [picked === 'yes' ? 'tada' : 'handshake'],
+          priority: 5,
+        }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      try { localStorage.setItem(ANSWER_KEY, JSON.stringify({ id: picked, at: Date.now() })); } catch (e) { /* private mode */ }
+      showAnswer(picked);
+    } catch (e) {
+      err.textContent = 'Hình như mạng đang chập chờn, em thử gửi lại giúp anh nhé.';
+    } finally {
+      send.disabled = false; send.textContent = 'Gửi câu trả lời';
+    }
+  };
+
+  el.querySelector('#change').onclick = () => {
+    try { localStorage.removeItem(ANSWER_KEY); } catch (e) { /* ignore */ }
+    picked = null; note.value = '';
+    choices.forEach(b => { b.disabled = false; b.classList.remove('on', 'off'); });
+    answer.classList.remove('show');
+  };
+}
+
+/* ---------- trading card: CSS wobble when idle, follows finger/mouse when touched ---------- */
 function holoCard(card) {
   if (!card) return;
-  const set = (x, y) => { // x,y in 0..1
-    card.style.setProperty('--ry', ((x - .5) * 28) + 'deg');
-    card.style.setProperty('--rx', ((.5 - y) * 28) + 'deg');
-    card.style.setProperty('--mx', (x * 100) + '%');
-    card.style.setProperty('--my', (y * 100) + '%');
-    card.style.setProperty('--ang', (x * 360) + 'deg');
-  };
+  const set = (x, y) => { card.style.setProperty('--ry', ((x - .5) * 28) + 'deg'); card.style.setProperty('--rx', ((.5 - y) * 28) + 'deg'); };
   card.addEventListener('pointermove', e => {
+    card.classList.add('touch');
     const r = card.getBoundingClientRect();
     set((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
   });
-  card.addEventListener('pointerleave', () => set(.5, .5));
-  // idle wobble so it shimmers even without input
-  let t = 0, active = true;
-  const loop = () => { if (!card.isConnected) return; if (active) { t += .02; set(.5 + Math.sin(t) * .25, .5 + Math.cos(t * .8) * .15); } requestAnimationFrame(loop); };
-  card.addEventListener('pointerenter', () => active = false);
-  card.addEventListener('pointerleave', () => active = true);
-  if (window.DeviceOrientationEvent) addEventListener('deviceorientation', e => {
-    if (!card.isConnected || e.gamma == null) return;
-    active = false; set(.5 + e.gamma / 60, .5 + (e.beta - 45) / 60);
-  });
-  loop();
+  card.addEventListener('pointerleave', () => card.classList.remove('touch'));
 }
 
-/* ---------- confetti ---------- */
+/* ---------- confetti + fireworks (one canvas) ---------- */
 const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
-let parts = [], running = false;
+let parts = [], running = false, fwTimer = null;
 function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
 addEventListener('resize', size); size();
+const COLS = ['#F4948C', '#CCEC74', '#A0A0F4', '#78D8F0', '#F2B54A', '#fff'];
+function kick() { if (!running) { running = true; requestAnimationFrame(tick); } }
+
 function burst(n) {
-  const cols = ['#F4948C', '#CCEC74', '#A0A0F4', '#78D8F0', '#F2B54A', '#fff'];
+  const r = app.getBoundingClientRect();
   for (let i = 0; i < n; i++) parts.push({
-    x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45,
+    k: 'c', x: r.left + r.width / 2 + (Math.random() - .5) * 200, y: r.top + r.height * .45,
     vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4,
     w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
-    c: cols[i % cols.length], life: 0,
+    c: COLS[i % COLS.length], life: 0, max: 400,
   });
-  if (!running) { running = true; requestAnimationFrame(tick); }
+  kick();
 }
+function rocket() {
+  const r = app.getBoundingClientRect();
+  const x = r.left + r.width * (.15 + Math.random() * .7);
+  parts.push({ k: 'r', x, y: r.bottom, px: x, py: r.bottom, vx: (Math.random() - .5) * 1.5, vy: -(r.height * .016 + Math.random() * 3),
+    ty: r.top + r.height * (.12 + Math.random() * .3), c: COLS[Math.floor(Math.random() * COLS.length)], life: 0, max: 200 });
+  kick();
+}
+function explode(p) {
+  const n = 70 + Math.floor(Math.random() * 40), sp = 2 + Math.random() * 3;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * 2 * i / n + Math.random() * .1, v = sp * (.5 + Math.random() * .6);
+    parts.push({ k: 's', x: p.x, y: p.y, px: p.x, py: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      c: Math.random() < .25 ? '#fff' : p.c, life: 0, max: 55 + Math.random() * 35 });
+  }
+}
+function fireworks(ms) {
+  fwStop();
+  const until = Date.now() + ms;
+  const go = () => { if (Date.now() > until) return; rocket(); if (Math.random() < .35) rocket(); fwTimer = setTimeout(go, 380 + Math.random() * 520); };
+  fwTimer = setTimeout(go, 500);
+}
+function fwStop() { clearTimeout(fwTimer); parts = parts.filter(p => p.k === 'c'); }
+
 function tick() {
   cx.clearRect(0, 0, innerWidth, innerHeight);
-  parts = parts.filter(p => p.y < innerHeight + 40 && p.life < 400);
+  const born = [];
+  parts = parts.filter(p => {
+    p.life++;
+    if (p.k === 'c') return p.y < innerHeight + 40 && p.life < p.max;
+    if (p.k === 'r') { if (p.y <= p.ty || p.vy >= -1) { born.push(p); return false; } return true; }
+    return p.life < p.max;
+  });
+  born.forEach(explode);
+  cx.lineCap = 'round';
   for (const p of parts) {
-    p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
-    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+    if (p.k === 'c') {
+      p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+      continue;
+    }
+    p.px = p.x; p.py = p.y;
+    if (p.k === 'r') { p.vy *= .985; p.x += p.vx; p.y += p.vy; }
+    else { p.vx *= .965; p.vy = p.vy * .965 + .07; p.x += p.vx; p.y += p.vy; }
+    const a = p.k === 'r' ? 1 : Math.max(0, 1 - p.life / p.max);
+    cx.globalAlpha = a; cx.strokeStyle = p.c; cx.lineWidth = p.k === 'r' ? 2.5 : 2;
+    cx.beginPath(); cx.moveTo(p.px - (p.x - p.px) * 2, p.py - (p.y - p.py) * 2); cx.lineTo(p.x, p.y); cx.stroke();
   }
+  cx.globalAlpha = 1;
   if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
 }
 
-/* ---------- music: Happy Birthday (public domain), visuals pulse to it ---------- */
+/* ---------- music: one Spotify embed, a song per slide ---------- */
 const Music = (() => {
-  let ac, master, on = true, duck;
-  const mel = [[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],
-               [67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
-               [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],
-               [77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
-  const bass = [48, 43, 43, 48, 48, 53, 48, 43, 48];
-  const beat = .42;
-  const f = m => 440 * Math.pow(2, (m - 69) / 12);
-  const root = document.documentElement;
-  function note(m, t, d, type, vol, out = master) {
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.value = f(m);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02);
-    g.gain.exponentialRampToValueAtTime(.0001, t + d * .95);
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + d);
+  const box = document.getElementById('player');
+  let ctrl = null, cur = null, want = null, on = true, playT = null, paused = true, seekFor = null, lastSeek = 0, tries = 0;
+  const s = document.createElement('script');
+  s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true;
+  document.head.appendChild(s);
+  window.onSpotifyIframeApiReady = api => {
+    const first = want || SONG.tayto;
+    api.createController(document.getElementById('spot'), { uri: first.uri, width: '100%', height: 80 }, c => {
+      ctrl = c; cur = first.uri; seekFor = first; tries = 0;
+      c.addListener('playback_update', e => {
+        const d = e.data;
+        paused = d.isPaused;
+        // jump to the highlight once the track is actually playing (full track only; previews are 30s)
+        if (seekFor && !d.isPaused && !d.isBuffering && d.duration > 0 && (!d.playingURI || d.playingURI === seekFor.uri)) {
+          if (d.duration <= 35000 || !seekFor.at || d.position >= seekFor.at * 1000 - 3000 || tries >= 6) seekFor = null;
+          else if (Date.now() - lastSeek > 1000) { lastSeek = Date.now(); tries++; c.seek(seekFor.at); }
+        }
+      });
+      c.addListener('ready', () => { if (want && on) { if (want.uri !== cur) load(want); if (paused) kickPlay(); } });
+    });
+  };
+  function load(song) { cur = song.uri; seekFor = song; tries = 0; lastSeek = Date.now(); ctrl.loadUri(song.uri); }
+  function kickPlay() {
+    if (!ctrl || !on) return;
+    ctrl.play();
+    clearTimeout(playT); playT = setTimeout(() => { if (on && paused) ctrl.play(); }, 1200); // loadUri can swallow the first play
   }
-  function pulseAt(t, amt) {
-    const ms = (t - ac.currentTime) * 1000;
-    setTimeout(() => { if (on) root.style.setProperty('--pulse', amt); setTimeout(() => root.style.setProperty('--pulse', 0), 140); }, ms);
-  }
-  function play() {
-    const t0 = ac.currentTime + .1; let t = t0, total = 0;
-    for (const [m, b] of mel) { note(m, t, b * beat, 'triangle', .22); note(m + 12, t, b * beat, 'sine', .05); pulseAt(t, b >= 1 ? 1 : .6); t += b * beat; total += b; }
-    for (let i = 0; i < total / 3; i++) note(bass[i % bass.length], t0 + i * 3 * beat, 3 * beat, 'sine', .14);
-    setTimeout(play, (total * beat + 1.2) * 1000);
-  }
-  // "signature sound" for each genre: a short distinct riff
-  const SIG = [
-    { w: 'sine', n: [72, 76, 79, 84], s: .12 },        // dễ thương: chuông lanh canh
-    { w: 'square', n: [60, 67, 60, 72, 71], s: .1 },    // hài hước: bíp bíp
-    { w: 'triangle', n: [55, 59, 62, 67, 71], s: .14 },  // ăn uống: no căng
-    { w: 'sine', n: [67, 64, 60, 55], s: .3 },          // ngủ nướng: chậm dần
-    { w: 'sawtooth', n: [64, 64, 71, 71, 76], s: .09 }, // selfie: tách tách
-  ];
   return {
-    start() {
-      if (ac) return;
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-      master = ac.createGain(); master.gain.value = on ? .6 : 0; master.connect(ac.destination);
-      play();
+    play(song) {
+      want = song; box.classList.add('show');
+      if (!ctrl) return;
+      if (song.uri !== cur) load(song);
+      kickPlay();
     },
-    signature(i) {
-      if (!ac) this.start();
-      const sig = SIG[i % SIG.length];
-      const out = ac.createGain(); out.gain.value = on ? .9 : 0; out.connect(ac.destination);
-      master.gain.setTargetAtTime(on ? .12 : 0, ac.currentTime, .05);
-      clearTimeout(duck); duck = setTimeout(() => master.gain.setTargetAtTime(on ? .6 : 0, ac.currentTime, .3), sig.n.length * sig.s * 1000 + 600);
-      sig.n.forEach((m, k) => { const t = ac.currentTime + k * sig.s; note(m, t, sig.s * 2.2, sig.w, sig.w === 'sine' ? .3 : .12, out); pulseAt(t, 1); });
+    toggle() {
+      on = !on;
+      if (ctrl) on ? ctrl.resume() : ctrl.pause();
+      return on;
     },
-    toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? .6 : 0, ac.currentTime, .05); return on; },
   };
 })();
 document.getElementById('mute').onclick = e => { e.stopPropagation(); e.currentTarget.textContent = Music.toggle() ? '🔊' : '🔇'; };
 
-render(0);
+render(+new URLSearchParams(location.search).get('s') || 0); // ?s=N mở thẳng slide N (để xem thử)

@@ -83,6 +83,17 @@ const DATA = {
     end: 'TO BE CONTINUED...',
   },
 
+  // Lời chúc cuối, có pháo hoa
+  wish: {
+    title: 'Chúc mừng sinh nhật em!',
+    lines: [
+      '25 tuổi rồi đấy.',
+      'Chúc em tuổi mới thật khỏe, làm gì cũng suôn sẻ, đi thêm được nhiều nơi em thích, và lúc nào cũng có người bên cạnh để cười cùng.',
+      'Cứ vui vẻ và là chính mình như năm qua nhé.',
+    ],
+    sign: '— Hải Anh · 08.12.2026',
+  },
+
   question: {
     lead: 'Track cuối, anh muốn hỏi em một chuyện.',
     ask: 'Anh muốn được tìm hiểu em nhiều hơn, không chỉ là bạn bè. Em cho anh một cơ hội nhé?',
@@ -252,6 +263,21 @@ const SLIDES = [
       <div class="wl-end r">${esc(W.end)}</div>`;
     },
   },
+  { // lời chúc + pháo hoa
+    theme: 't-night', acc: C.butter, dur: 0, song: SONG.feel, cls: 'wish',
+    bg: () => orbs(['#2a3ad0aa', -30, 60, 130], [C.blush + '55', 40, -25, 100, true]),
+    html: () => {
+      const W = DATA.wish;
+      return `
+      <div class="disp d1 acc r">${esc(W.title)}</div>
+      <div class="serif r" style="font-size:24px;margin-top:16px">${esc(W.lines[0])}</div>
+      <div class="body r" style="font-size:16px;margin-top:10px">${esc(W.lines[1])}</div>
+      <div class="body r" style="font-size:16px;margin-top:10px">${esc(W.lines[2])}</div>
+      <div class="serif r" style="font-size:18px;margin-top:22px;opacity:.85">${esc(W.sign)}</div>
+      <div class="hint r">Chạm mép phải · còn một điều nữa</div>`;
+    },
+    onIn: () => { setTimeout(() => burst(200), 600); fireworks(120000); },
+  },
   { // the question
     theme: 't-wine', acc: C.blush, dur: 0, song: SONG.hddba, cls: 'ask',
     bg: () => orbs([C.cherry + 'aa', -30, 55, 130], [C.blush + '55', 35, -25, 100, true]),
@@ -376,7 +402,7 @@ function askSlide(el) {
     compose.classList.remove('show');
     answer.querySelector('.msg').textContent = c ? c.reply : '';
     answer.classList.add('show');
-    if (id === 'yes') burst(220);
+    if (id === 'yes') { burst(220); fireworks(12000); }
   };
 
   const saved = (() => { try { return JSON.parse(localStorage.getItem(ANSWER_KEY)); } catch (e) { return null; } })();

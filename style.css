@@ -127,7 +127,7 @@ html, body { height: 100%; background: #0c0a09; color: var(--cream); font-family
 @keyframes flash { 0% { opacity: 0; } 15% { opacity: .75; } 100% { opacity: 0; } }
 .cv-text { position: absolute; left: 24px; right: 24px; top: 63cqh; z-index: 4; }
 .cv-kick { font-weight: 800; font-stretch: 125%; font-size: 4.4cqw; letter-spacing: .12em; opacity: 0; animation: up .7s 1.8s forwards; transform: translate3d(0,22px,0); }
-.cv-title { font-weight: 900; font-stretch: 125%; font-size: 25cqw; line-height: .86; letter-spacing: -.045em; margin-left: -.6cqw; color: var(--cream); text-shadow: 0 6px 30px rgba(0,0,0,.35); opacity: 0; animation: up .8s 1.95s forwards; transform: translate3d(0,22px,0); }
+.cv-title { font-weight: 900; font-stretch: 125%; font-size: 22.5cqw; line-height: .86; letter-spacing: -.045em; margin-left: -.6cqw; color: var(--cream); text-shadow: 0 6px 30px rgba(0,0,0,.35); opacity: 0; animation: up .8s 1.95s forwards; transform: translate3d(0,22px,0); }
 .cv-sub { font-size: 5cqw; margin-top: 8px; opacity: 0; animation: up .7s 2.15s forwards; transform: translate3d(0,22px,0); }
 @keyframes fadein { to { opacity: .85; } }
 .ticket { all: unset; position: absolute; left: 24px; right: 24px; bottom: 6cqh; z-index: 5; display: flex; height: 58px; cursor: pointer; opacity: 0; animation: up .7s 2.4s forwards; transform: translate3d(0,22px,0); }

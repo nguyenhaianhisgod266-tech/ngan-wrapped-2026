@@ -1,5 +1,6 @@
 /* =========================================================
    SỬA NỘI DUNG Ở ĐÂY 👇  (mọi thứ khác tự chạy)
+   Chữ hiển thị: viết theo gợi ý của ChatGPT (07/12/2026)
    ========================================================= */
 const DATA = {
   name: 'Ngân Millo',
@@ -7,60 +8,79 @@ const DATA = {
   age: 25, // sinh 08/12/2001
   from: 'Hải Anh',
 
-  cover: { title: 'NGÂN MILLO WRAPPED 2026', sub: 'Một món quà nhỏ, mở ra xem nhé.' },
+  // Màn mở đầu: 1 ảnh polaroid lớn + 3 ảnh nhỏ, nút dạng vé
+  cover: {
+    top: 'DECEMBER 08 · 2001 — 2026',
+    kicker: 'MỘT NĂM CỦA', title: 'MILLO',
+    sub: '365 ngày, khá nhiều chuyện hay ho.',
+    stub: 'ADMIT ONE · 08.12', button: 'MỞ QUÀ →',
+    main: 'img/m/26-02-04-01.jpg', caption: 'Millo, 25',
+    side: ['img/m/26-07-18-02.jpg', 'img/m/26-10-10-01.jpg', 'img/m/26-05-25-01.jpg'],
+  },
   birthday: { title: 'Happy Birthday Ngân!', sub: 'Chúc em tuổi mới nhiều trải nghiệm hay và ít deadline dí.' },
-  recap: { title: '365 ngày, không thiếu chuyện vui.', sub: 'Cùng tua lại vài khoảnh khắc đáng nhớ nhé.' },
 
-  // Các trang ảnh: chỉ ảnh + một nhãn ngắn. Nhiều ảnh thì tự chuyển qua lại.
+  // Khoảnh khắc (ảnh từ IG @ngn.millo). Nhiều ảnh thì tự chuyển. song = bài phát ở slide đó.
   moments: [
-    { when: '02 / 2026', stamp: "'26 02 17", label: 'LUNAR NEW YEAR ERA', imgs: ['img/tet-1.jpg', 'img/tet-2.jpg'] },
-    { when: '05 / 2026', stamp: "'26 05 25", label: 'ISLAND MODE: ON', imgs: ['img/lyson-1.jpg', 'img/lyson-2.jpg'] },
-    { when: '07 / 2026', stamp: "'26 07 18", label: 'HOI AN DIARIES', imgs: ['img/hoian-2.jpg'] },
-    { when: '10 / 2026', stamp: "'26 10 10", label: 'THE WEEKND & CITY LIGHTS', imgs: ['img/sg-concert.jpg', 'img/sg-marina.jpg'] },
-    { when: '10 / 2026', stamp: "'26 10 24", label: 'VINYL NIGHT', imgs: ['img/vinyl.jpg'] },
+    { when: '12 / 2025', stamp: "'25 12 08", label: 'CHAPTER 24',       song: 'ddce',    imgs: ['25-12-08-01', '25-12-08-04', '25-12-08-08'] },
+    { when: '02 / 2026', stamp: "'26 02 04", label: 'RED AFFAIR',       song: 'tears',   imgs: ['26-02-04-01', '26-02-04-03', '26-02-04-05'] },
+    { when: '02 / 2026', stamp: "'26 02 17", label: 'TẾT IN BLOOM',     song: 'dltad',   imgs: ['26-02-17-01', '26-02-17-03', '26-02-17-06'] },
+    { when: '03 / 2026', stamp: "'26 03 06", label: 'AFTER HOURS',      song: 'die',     imgs: ['26-03-06-01', '26-03-06-03', '26-03-06-06'] },
+    { when: '04 / 2026', stamp: "'26 04 19", label: 'LOW LIGHTS',       song: 'oot',     imgs: ['26-04-19-01', '26-04-19-06', '26-04-19-04'] },
+    { when: '05 / 2026', stamp: "'26 05 25", label: 'ISLAND ESCAPE',    song: 'feel',    imgs: ['26-05-25-01', '26-05-27-07', '26-05-27-01', '26-05-25-07'] },
+    { when: '07 / 2026', stamp: "'26 07 18", label: 'HOI AN DAYS',      song: 'kyetya',  imgs: ['26-07-18-01', '26-07-18-02', '26-07-18-04', '26-07-18-08'] },
+    { when: '10 / 2026', stamp: "'26 10 10", label: 'AFTER HOURS LIVE', song: 'blind',   imgs: ['26-10-10-01', '26-10-10-05', '26-10-10-04'] },
+    { when: '10 / 2026', stamp: "'26 10 24", label: 'VINYL NIGHTS',     song: 'eyes',    imgs: ['26-10-24-01', '26-10-24-02'] },
+    { when: '11 / 2026', stamp: "'26 11 28", label: 'CITY LIGHTS',      song: 'starboy', imgs: ['26-11-28-01', '26-11-28-07', '26-11-28-08'] },
+    { when: '11 / 2026', stamp: "'26 11 28", label: 'LAST STOP',        song: 'hddba',   imgs: ['26-11-28-12', '26-11-28-11'] },
   ],
 
-  minutes: 525600,
-  minutesText: ['Năm 2026 có chừng ấy phút.', 'Phần đáng tua lại nhất thì em vừa xem ở trên rồi.'],
-
-  // Thẻ Top Artist: nghệ sĩ của năm (đã đi concert), không phải "em là nghệ sĩ"
-  card: {
-    label: 'Top Artist 2026', photo: 'img/sg-concert.jpg', name: 'THE WEEKND', rank: '#1',
-    stats: [['Concert', 'Singapore'], ['Fan', 'Ngân']],
-    line: 'Đi concert một lần, nghe lại cả năm.',
+  // Con số có thật: những nơi đã đến trong năm
+  places: {
+    label: 'Một năm, bốn nơi', count: '04', unit: 'ĐIỂM ĐẾN',
+    list: [['HÀ NỘI', '26-02-17-03'], ['LÝ SƠN', '26-05-25-07'], ['HỘI AN', '26-07-18-02'], ['SINGAPORE', '26-11-28-01']],
+    lines: ['Một năm có những chuyến đi đáng nhớ.', 'Và cả những nơi vẫn còn chưa kịp đặt chân đến.'],
   },
 
-  // Hóa đơn = tổng kết những gì đã có trong 2026 (lời chúc để dành cho Wishlist 2027)
+  // Soundtrack: đĩa vinyl xoay + những bài đã đi cùng năm qua
+  soundtrack: {
+    label: 'SOUNDTRACK OF YOUR YEAR', disc: "MILLO'S SOUNDTRACK", artist: 'THE WEEKND',
+    songs: ['Blinding Lights', 'Save Your Tears', 'Die For You', 'Out of Time', 'I Feel It Coming'],
+    line: 'Có những bài hát nghe một lần là nhớ cả một thời điểm.',
+  },
+
+  // Lời chúc sinh nhật trình bày như hóa đơn
   receipt: {
-    store: 'NGAN MILLO STORE',
-    title: '2026 RECEIPT',
+    store: "MILL'O GOOD THINGS",
+    est: 'EST. 08 DECEMBER 2001',
+    title: 'BIRTHDAY RECEIPT',
+    customer: 'CUSTOMER: MILLO',
+    head: ['ITEM', 'QTY / PRICE'],
     items: [
-      ['Tết', '1'],
-      ['Đảo', 'Lý Sơn'],
-      ['Phố cổ', 'Hội An'],
-      ['Concert', 'The Weeknd'],
-      ['Đêm vinyl', '1'],
-      ['Tuổi', '24 → 25'],
+      ['Good Health', '∞'],
+      ['Happy Days', '365'],
+      ['Main Character Energy', '100%'],
+      ['Lucky Moments', 'Unlimited'],
+      ['Great Friends', 'Extra'],
+      ['New Adventures', '25+'],
+      ['Bad Decisions', '0 (hopefully)'],
     ],
-    total: ['TỔNG', 'ĐÃ THANH TOÁN'],
-    footer: ['CẢM ƠN QUÝ KHÁCH.', 'HẸN GẶP LẠI NĂM 2027!'],
+    total: ['TOTAL', 'HAPPY 25/25'],
+    payment: 'PAYMENT: ALREADY PAID BY LIFE',
+    footer: ['NO REFUNDS ON GOOD MEMORIES.', 'HAPPY BIRTHDAY, MILLO!'],
   },
 
-  // Wishlist 2027 — mặt sau album: mỗi track là một điều chúc
+  // Wishlist tuổi 25 — mặt sau đĩa than
   wishlist: {
-    title: 'WISHLIST 2027',
-    sub: 'PRE-SAVE · 8 + 1 TRACKS',
+    title: 'SIDE B', sub: 'AGE 25', album: 'MILLO — THE NEXT CHAPTER',
     tracks: [
-      ['Ngủ Ngon Nhé', '3:26', 'Ngủ đủ giấc, dậy không cần thương lượng với chiếc báo thức.'],
-      ['Main Character', '3:48', 'Công việc thuận lợi, deadline biết điều và sếp luôn dễ tính.'],
-      ['Full Pin', '4:02', 'Sức khỏe ổn định, năng lượng lúc nào cũng đầy pin.'],
-      ['Next Destination', '3:51', 'Thêm nhiều chuyến đi hay, thêm những nơi đáng để nhớ.'],
-      ['One More Song', '4:16', 'Sớm có thêm concert xịn, hát khản giọng vẫn thấy đáng tiền.'],
-      ['Good Taste', '3:32', 'Ăn ngon, uống ngon, tìm được nhiều quán hợp gu.'],
-      ['Good Company', '3:45', 'Luôn có những người bạn chân thành, vui vẻ và đáng tin.'],
-      ['Just Be You', '3:59', 'Ngày càng hiểu mình muốn gì, thích gì và xứng đáng với gì.'],
+      ['B1', 'Good Health', 'Luôn khỏe mạnh và tràn đầy năng lượng.'],
+      ['B2', 'More Stamps', 'Có thêm nhiều dấu mộc trên hộ chiếu.'],
+      ['B3', 'Big Wins', 'Công việc thuận lợi, mục tiêu đều thành hiện thực.'],
+      ['B4', 'Soft Days', 'Có thêm nhiều ngày bình yên đúng nghĩa.'],
+      ['B5', 'Good People', 'Luôn gặp được những người tử tế.'],
+      ['B6', 'Plot Twist', 'Tuổi mới có nhiều bất ngờ đáng mong đợi.'],
     ],
-    bonus: ['Bonus: See You Around', '3:08', 'Mong năm tới có vài cuộc hẹn tình cờ mà không cần tình cờ lắm.'],
+    end: 'TO BE CONTINUED...',
   },
 
   question: {
@@ -94,9 +114,9 @@ const SONG = {
 /* ========================================================= */
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = n => Number(n).toLocaleString('vi-VN');
+const IMG = id => `img/m/${id}.jpg`;
 
-/* ---------- colours (Cherry Film) ---------- */
+/* ---------- colours ---------- */
 const C = { ink: '#17110f', cream: '#f4ede3', cherry: '#2b5fb4', wine: '#10224a', blush: '#f6b7c8', night: '#141a4a', electric: '#4c6fff', butter: '#f5d58a' };
 const LIGHT = new Set(['t-cream', 't-blush', 't-butter']);
 
@@ -106,11 +126,12 @@ function orbs(...list) {
     `<div class="orb${b ? ' b' : ''}" style="left:${x}cqw;top:${y}cqh;width:${size}cqw;height:${size}cqw;background:radial-gradient(circle at 50% 50%, ${color} 0%, ${color}00 68%)"></div>`).join('');
 }
 
-function momentSlide(m, acc, song) {
+const PER_PHOTO = 3200; // ms mỗi ảnh trong một khoảnh khắc
+function momentSlide(m, acc) {
   return {
-    theme: 't-ink', acc, dur: m.imgs.length > 1 ? 11000 : 8000, song, cls: 'photo',
+    theme: 't-ink', acc, dur: m.imgs.length * PER_PHOTO + 800, song: SONG[m.song], cls: 'photo',
     html: () => `
-      <div class="ph">${m.imgs.map((src, i) => `<img src="${esc(src)}" alt="" class="${i ? '' : 'on'}">`).join('')}</div>
+      <div class="ph">${m.imgs.map((id, i) => `<img src="${esc(IMG(id))}" alt="" class="${i ? '' : 'on'}">`).join('')}</div>
       <div class="ph-shade"></div>
       <div class="stamp">${esc(m.stamp || '')}</div>
       <div class="label r">${esc(m.when)}</div>
@@ -119,72 +140,72 @@ function momentSlide(m, acc, song) {
       const imgs = [...el.querySelectorAll('.ph img')];
       if (imgs.length < 2) return;
       let k = 0;
-      const step = () => { if (!el.isConnected) return; imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); setTimeout(step, 5000); };
-      setTimeout(step, 5000);
+      const step = () => { if (!el.isConnected) return; imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); setTimeout(step, PER_PHOTO); };
+      setTimeout(step, PER_PHOTO);
     },
   };
 }
 
 /* ---------- slides ---------- */
-const MOMENT_SONGS = [SONG.dltad, SONG.feel, SONG.kyetya, SONG.blind, SONG.eyes];
 const MOMENT_ACC = [C.blush, C.butter, C.blush, '#8fb0ff', C.butter];
 
 const SLIDES = [
-  { // cover
-    theme: 't-cherry', acc: C.cream, dur: 0,
-    bg: () => orbs([C.wine, -30, 40, 130], [C.blush + 'aa', 30, -25, 110, true]),
-    html: () => `
-      <div class="label r">Sinh nhật · 2026</div>
-      <div class="disp d1 r" style="margin-top:10px">${esc(DATA.cover.title)}</div>
-      <div class="serif r" style="font-size:20px;margin-top:12px">${esc(DATA.cover.sub)}</div>
-      <button class="cta r" id="start">Mở quà</button>
-      <div class="cover-tape"><span>${('HAPPY 25TH · NGÂN MILLO · WRAPPED 2026 · ').repeat(6)}</span></div>`,
+  { // cover: polaroid + vé
+    theme: 't-wine', acc: C.cream, dur: 0, cls: 'cover',
+    bg: () => orbs([C.cherry + 'cc', -40, 45, 140], [C.blush + '55', 35, -30, 110, true]),
+    html: () => {
+      const V = DATA.cover;
+      return `
+      <div class="cv-top">${esc(V.top)}</div>
+      <div class="cv-stack">
+        ${V.side.map((src, i) => `<figure class="pol s${i + 1}"><img src="${esc(src)}" alt=""></figure>`).join('')}
+        <figure class="pol main"><img src="${esc(V.main)}" alt=""><figcaption>${esc(V.caption)}</figcaption></figure>
+      </div>
+      <div class="cv-flash"></div>
+      <div class="cv-text">
+        <div class="cv-kick">${esc(V.kicker)}</div>
+        <div class="cv-title">${esc(V.title)}</div>
+        <div class="cv-sub serif">${esc(V.sub)}</div>
+      </div>
+      <button class="ticket" id="start"><span class="stub">${esc(V.stub)}</span><span class="go">${esc(V.button)}</span></button>`;
+    },
   },
-  { // birthday
+  { // birthday 25
     theme: 't-cream', acc: C.cherry, dur: 9000, song: SONG.tayto,
     bg: () => orbs([C.blush, 20, 45, 120], [C.butter + 'cc', -40, -20, 100, true]),
     html: () => `
       <div class="disp big acc r">${DATA.age}</div>
       <div class="disp d2 r">${esc(DATA.birthday.title)}</div>
       <div class="serif r" style="font-size:19px;line-height:1.35;margin-top:10px">${esc(DATA.birthday.sub)}</div>`,
-    onIn: () => setTimeout(() => burst(180), 900),
+    onIn: () => { setTimeout(() => burst(180), 900); fireworks(8500); },
   },
-  { // fireworks
-    theme: 't-night', acc: C.butter, dur: 11000, song: SONG.tears, cls: 'bottom',
-    html: () => `
-      <div class="disp d2 r">${esc(DATA.recap.title)}</div>
-      <div class="serif acc r" style="font-size:22px;margin-top:10px">${esc(DATA.recap.sub)}</div>`,
-    onIn: () => fireworks(10500),
-  },
-  ...DATA.moments.map((m, i) => momentSlide(m, MOMENT_ACC[i % MOMENT_ACC.length], MOMENT_SONGS[i % MOMENT_SONGS.length])),
-  { // minutes
-    theme: 't-blush', acc: C.cherry, dur: 10000, song: SONG.oot, cls: 'minutes',
-    bg: () => orbs([C.cream, 40, 55, 110], [C.cherry + '55', -45, -30, 110, true]),
-    html: () => `
-      <div class="disp num r count">0</div>
-      <div class="disp d3 r">PHÚT</div>
-      <div class="body r" style="margin-top:22px;font-size:17px">${esc(DATA.minutesText[0])}</div>
-      <div class="serif r" style="font-size:23px;line-height:1.25;margin-top:6px">${esc(DATA.minutesText[1])}</div>`,
-    onIn: el => countUp(el.querySelector('.count'), DATA.minutes, 2200),
-  },
-  { // top artist trading card
-    theme: 't-night', acc: C.butter, dur: 0, song: SONG.starboy,
+  ...DATA.moments.map((m, i) => momentSlide(m, MOMENT_ACC[i % MOMENT_ACC.length])),
+  { // places
+    theme: 't-night', acc: C.butter, dur: 10000, song: SONG.tears, cls: 'places',
     bg: () => orbs(['#2a3ad0aa', -30, 50, 130], [C.cherry + '88', 40, -20, 100, true]),
-    html: () => `
-      <div class="label acc r" style="text-align:center">${esc(DATA.card.label)}</div>
-      <div class="card-wrap pop int">
-        <div class="tcard">
-          <div class="foil"></div>
-          <div class="top"><span>WRAPPED '26</span><span class="rank">${esc(DATA.card.rank)} ARTIST</span></div>
-          <div class="photo"><img src="${esc(DATA.card.photo)}" alt=""></div>
-          <div class="nm">${esc(DATA.card.name)}</div>
-          <div class="stats">
-            ${DATA.card.stats.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}
-          </div>
-        </div>
+    html: () => {
+      const P = DATA.places;
+      return `
+      <div class="label acc r">${esc(P.label)}</div>
+      <div class="pl-num r"><span class="disp">${esc(P.count)}</span><span class="disp u">${esc(P.unit)}</span></div>
+      <div class="pl-grid">
+        ${P.list.map(([name, id], i) => `<figure style="animation-delay:${0.9 + i * 0.25}s"><img src="${esc(IMG(id))}" alt=""><figcaption>${esc(name)}</figcaption></figure>`).join('')}
       </div>
-      <div class="why serif r">${esc(DATA.card.line)}</div>`,
-    onIn: el => holoCard(el.querySelector('.tcard')),
+      <div class="body r" style="margin-top:18px">${esc(P.lines[0])}</div>
+      <div class="serif acc r" style="font-size:20px;line-height:1.3;margin-top:4px">${esc(P.lines[1])}</div>`;
+    },
+  },
+  { // soundtrack
+    theme: 't-cream', acc: C.cherry, dur: 0, song: SONG.blind, cls: 'sound',
+    html: () => {
+      const S = DATA.soundtrack;
+      return `
+      <div class="label acc r" style="text-align:center">${esc(S.label)}</div>
+      <div class="vinyl pop"><div class="disc"><div class="lab"><span>${esc(S.disc)}</span></div></div></div>
+      <div class="disp d1 r st-artist">${esc(S.artist)}</div>
+      <ol class="st-list">${S.songs.map((s, i) => `<li style="animation-delay:${1.1 + i * 0.15}s"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s)}</li>`).join('')}</ol>
+      <div class="serif r" style="font-size:18px;line-height:1.3;margin-top:12px;text-align:center">${esc(S.line)}</div>`;
+    },
   },
   { // birthday receipt
     theme: 't-cherry', acc: C.cream, dur: 0, song: SONG.ddce,
@@ -194,13 +215,17 @@ const SLIDES = [
       return `
       <div class="receipt-wrap pop">
         <div class="receipt">
-          <div class="c">${esc(R.store)}</div>
-          <h3 style="margin-top:4px">${esc(R.title)}</h3>
-          <div class="c" style="margin-top:6px">${d}</div>
+          <h3>${esc(R.store)}</h3>
+          <div class="c" style="margin-top:4px">${esc(R.est)}</div>
           <hr>
-          ${R.items.map(([k, v], i) => `<div class="ln"><span>${String(i + 1).padStart(2, '0')}. ${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
+          <div class="c"><b>${esc(R.title)}</b></div>
+          <div class="ln"><span>${esc(R.customer)}</span><span>${d}</span></div>
+          <hr>
+          <div class="ln hd"><span>${esc(R.head[0])}</span><span>${esc(R.head[1])}</span></div>
+          ${R.items.map(([k, v]) => `<div class="ln"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
           <hr>
           <div class="ln tot"><span>${esc(R.total[0])}</span><span>${esc(R.total[1])}</span></div>
+          <div class="c" style="margin-top:4px">${esc(R.payment)}</div>
           <hr>
           <div class="barcode"></div>
           ${R.footer.map(f => `<div class="c">${esc(f)}</div>`).join('')}
@@ -210,20 +235,21 @@ const SLIDES = [
     },
     onIn: () => setTimeout(() => burst(160), 700),
   },
-  { // wishlist 2027 — album back cover
-    theme: 't-cream', acc: C.cherry, dur: 0, song: SONG.die,
+  { // wishlist — side B
+    theme: 't-cream', acc: C.cherry, dur: 0, song: SONG.eyes,
     html: () => {
       const W = DATA.wishlist;
-      const rows = [...W.tracks.map((t, i) => [String(i + 1).padStart(2, '0'), ...t, '']), ['★', ...W.bonus, 'bonus']];
       return `
-      <div class="wl-head r"><div class="disp">${esc(W.title)}</div><small>${esc(W.sub).replace(' · ', '<br>')}</small></div>
+      <div class="wl-head r"><div class="disp">${esc(W.title)}</div><small>${esc(W.sub)}</small></div>
+      <div class="wl-album r">${esc(W.album)}</div>
       <div class="tracks">
-        ${rows.map(([n, t, len, d, cls], i) => `
-          <div class="trk ${cls}" style="animation-delay:${0.5 + i * 0.12}s">
-            <span class="n">${n}</span><span class="t">${esc(t)}</span><span class="len">${esc(len)}</span>
+        ${W.tracks.map(([n, t, d], i) => `
+          <div class="trk" style="animation-delay:${0.6 + i * 0.12}s">
+            <span class="n">${esc(n)}</span><span class="t">${esc(t)}</span>
             <span class="d">${esc(d)}</span>
           </div>`).join('')}
-      </div>`;
+      </div>
+      <div class="wl-end r">${esc(W.end)}</div>`;
     },
   },
   { // the question
@@ -301,7 +327,12 @@ function resume() { if (!app.classList.contains('paused')) return; app.classList
 
 function bindButtons(el) {
   const start = el.querySelector('#start');
-  if (start) start.onclick = () => render(1);
+  if (start) start.onclick = () => {
+    if (el.classList.contains('opening')) return;
+    Music.play(SLIDES[1].song); // phát ngay trong lúc chạm, để iOS mở khoá âm thanh
+    el.classList.add('opening');
+    setTimeout(() => render(1), 1100);
+  };
   const replay = el.querySelector('#replay');
   if (replay) replay.onclick = () => render(1);
 }
@@ -330,16 +361,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === ' ') render(idx + 1);
   if (e.key === 'ArrowLeft') render(idx - 1);
 });
-
-function countUp(el, to, ms) {
-  const t0 = performance.now() + 600;
-  const step = t => {
-    const p = Math.max(0, Math.min(1, (t - t0) / ms));
-    el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))));
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 
 /* ---------- the question: pick → (note) → send to ntfy ---------- */
 const ANSWER_KEY = 'ngan-wrapped-answer';
@@ -400,18 +421,6 @@ function askSlide(el) {
     choices.forEach(b => { b.disabled = false; b.classList.remove('on', 'off'); });
     answer.classList.remove('show');
   };
-}
-
-/* ---------- trading card: CSS wobble when idle, follows finger/mouse when touched ---------- */
-function holoCard(card) {
-  if (!card) return;
-  const set = (x, y) => { card.style.setProperty('--ry', ((x - .5) * 28) + 'deg'); card.style.setProperty('--rx', ((.5 - y) * 28) + 'deg'); };
-  card.addEventListener('pointermove', e => {
-    card.classList.add('touch');
-    const r = card.getBoundingClientRect();
-    set((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-  });
-  card.addEventListener('pointerleave', () => card.classList.remove('touch'));
 }
 
 /* ---------- confetti + fireworks (one canvas) ---------- */

@@ -4,7 +4,7 @@
 const DATA = {
   name: 'Ngân Millo',
   shortName: 'Ngân',
-  age: 26,
+  age: 25, // sinh 08/12/2001
   from: 'Hải Anh',
 
   cover: { title: 'NGÂN MILLO WRAPPED 2026', sub: 'Một món quà nhỏ, mở ra xem nhé.' },
@@ -21,32 +21,29 @@ const DATA = {
   ],
 
   minutes: 525600,
-  minutesText: ['Một năm có chừng ấy phút.', 'Và có kha khá phút trong đó anh nghĩ đến em.'],
+  minutesText: ['Năm 2026 có chừng ấy phút.', 'Phần đáng tua lại nhất thì em vừa xem ở trên rồi.'],
 
-  card: { photo: 'img/vinyl.jpg', topFan: 'Hải Anh', rank: '#1', line: 'Không cần thuật toán, anh tự chọn.' },
+  // Thẻ Top Artist: nghệ sĩ của năm (đã đi concert), không phải "em là nghệ sĩ"
+  card: {
+    label: 'Top Artist 2026', photo: 'img/sg-concert.jpg', name: 'THE WEEKND', rank: '#1',
+    stats: [['Concert', 'Singapore'], ['Fan', 'Ngân']],
+    line: 'Đi concert một lần, nghe lại cả năm.',
+  },
 
-  timeMachine: [
-    { year: 2024, word: 'New Discovery' },
-    { year: 2025, word: 'Main Character' },
-    { year: 2026, word: 'Premium Edition' },
-  ],
-
-  // Lời chúc in dạng hóa đơn
+  // Hóa đơn = tổng kết những gì đã có trong 2026 (lời chúc để dành cho Wishlist 2027)
   receipt: {
     store: 'NGAN MILLO STORE',
-    title: 'BIRTHDAY RECEIPT',
+    title: '2026 RECEIPT',
     items: [
-      ['Tuổi mới', '+26'],
-      ['Niềm vui', 'Unlimited'],
-      ['Sức khỏe', 'Full bar'],
-      ['Chuyến đi', 'More, please'],
-      ['Kỷ niệm', 'Unforgettable'],
-      ['May mắn', 'x100'],
-      ['Người thương quý', 'Always nearby'],
+      ['Tết', '1'],
+      ['Đảo', 'Lý Sơn'],
+      ['Phố cổ', 'Hội An'],
+      ['Concert', 'The Weeknd'],
+      ['Đêm vinyl', '1'],
+      ['Tuổi', '24 → 25'],
     ],
-    total: ['TỔNG', 'HAPPY 26'],
-    footer: ['THANK YOU FOR EXISTING.', 'SEE YOU IN 2027!'],
-    note: 'Chúc em tuổi 26 thật nhiều điều đáng mong chờ.',
+    total: ['TỔNG', 'ĐÃ THANH TOÁN'],
+    footer: ['CẢM ƠN QUÝ KHÁCH.', 'HẸN GẶP LẠI NĂM 2027!'],
   },
 
   // Wishlist 2027 — mặt sau album: mỗi track là một điều chúc
@@ -67,8 +64,8 @@ const DATA = {
   },
 
   question: {
-    lead: 'Anh có một chuyện hơi tò mò muốn hỏi em.',
-    ask: 'Nếu anh muốn tìm hiểu em nhiều hơn, không chỉ đơn thuần là bạn bè, thì em có sẵn lòng cho anh một cơ hội không?',
+    lead: 'Track cuối, anh muốn hỏi em một chuyện.',
+    ask: 'Anh muốn được tìm hiểu em nhiều hơn, không chỉ là bạn bè. Em cho anh một cơ hội nhé?',
     choices: [
       { id: 'yes', label: 'Có, mình thử tìm hiểu nhé.', reply: 'Vậy mình bắt đầu từ từ nhé. Anh rất vui vì em đồng ý.' },
       { id: 'no', label: 'Chắc là chưa, anh nhé.', reply: 'Anh hiểu mà. Cảm ơn em đã thành thật. Mình cứ thoải mái như trước nhé.' },
@@ -79,23 +76,20 @@ const DATA = {
 // Câu trả lời được gửi về app ntfy (đăng ký đúng tên topic này trong app ntfy để nhận thông báo)
 const NOTIFY_TOPIC = 'ngan-wr26-8e8004adac1fa2c139ec';
 
-// Mỗi slide một bài (Spotify), at = giây bắt đầu đoạn hay nhất (điệp khúc).
-// Đã đăng nhập Spotify trên trình duyệt: phát cả bài, tự tua tới `at`. Chưa đăng nhập: Spotify chỉ cho nghe preview 30 giây (không tua được).
+// Mỗi slide một bài: đoạn điệp khúc 30 giây đã cắt sẵn trong clips/ (cắt từ audio/, at = giây bắt đầu trong bài gốc)
 const SONG = {
-  tayto:   { uri: 'spotify:track:41aMYNen9G7uUbqLfV65cF', at: 138 }, // Tay To – Rapital, RPT MCK, Phongkhin
-  dltad:   { uri: 'spotify:track:31VNCmwspR7nVJ6kruUuJt', at: 59 }, // Đừng Làm Trái Tim Anh Đau – Sơn Tùng M-TP
-  hddba:   { uri: 'spotify:track:6qDzk36tXJDLqHCSlmb885', at: 55 }, // hãy đến đây bên anh trong một chiều mùa thu – Dangrangto, DONAL
-  ddce:    { uri: 'spotify:track:2HEd2fkMbbIclpv8pYvWW0', at: 103 }, // để dành cho em – Dangrangto, DONAL
-  die:     { uri: 'spotify:track:2LBqCSwhJGcFQeTHMVGwy3', at: 85 }, // Die For You – The Weeknd
-  blind:   { uri: 'spotify:track:0VjIjW4GlUZAMYd2vXMi3b', at: 53 }, // Blinding Lights – The Weeknd
-  tears:   { uri: 'spotify:track:5QO79kh1waicV47BqGRL3g', at: 66 }, // Save Your Tears – The Weeknd
-  starboy: { uri: 'spotify:track:7MXVkk9YMctZqd1Srtv4MB', at: 41 }, // Starboy – The Weeknd
-  oot:     { uri: 'spotify:track:2SLwbpExuoBDZBpjfefCtV', at: 60 }, // Out of Time – The Weeknd
-  feel:    { uri: 'spotify:track:3dhjNA0jGA8vHBQ1VdD6vV', at: 59 }, // I Feel It Coming – The Weeknd
-  eyes:    { uri: 'spotify:track:7szuecWAPwGoV1e5vGu8tl', at: 51 }, // In Your Eyes – The Weeknd
-  cfmf:    { uri: 'spotify:track:22VdIZQfgXJea34mQxlt81', at: 26 }, // Can't Feel My Face – The Weeknd
-  comn:    { uri: 'spotify:track:09mEdoA6zrmBPgTEN5qXmN', at: 51 }, // Call Out My Name – The Weeknd
-  kyetya:  { uri: 'spotify:track:0e6fZkLArSmDIHnZcIua7t', at: 61 }, // Không Yêu Em Thì Yêu Ai? – Vũ., Low G
+  tayto:   { src: 'clips/tayto.mp3' },   // Tay To – Rapital, RPT MCK, Phongkhin (at 50)
+  dltad:   { src: 'clips/dltad.mp3' },   // Đừng Làm Trái Tim Anh Đau – Sơn Tùng M-TP (at 59)
+  hddba:   { src: 'clips/hddba.mp3' },   // hãy đến đây bên anh trong một chiều mùa thu – Dangrangto, DONAL (at 55)
+  ddce:    { src: 'clips/ddce.mp3' },    // để dành cho em – Dangrangto, DONAL (at 103)
+  die:     { src: 'clips/die.mp3' },     // Die For You – The Weeknd (at 85)
+  blind:   { src: 'clips/blind.mp3' },   // Blinding Lights – The Weeknd (at 53)
+  tears:   { src: 'clips/tears.mp3' },   // Save Your Tears – The Weeknd (at 66)
+  starboy: { src: 'clips/starboy.mp3' }, // Starboy – The Weeknd (at 41)
+  oot:     { src: 'clips/oot.mp3' },     // Out of Time – The Weeknd (at 60)
+  feel:    { src: 'clips/feel.mp3' },    // I Feel It Coming – The Weeknd (at 59)
+  eyes:    { src: 'clips/eyes.mp3' },    // In Your Eyes – The Weeknd (at 51)
+  kyetya:  { src: 'clips/kyetya.mp3' },  // Không Yêu Em Thì Yêu Ai? – Vũ., Low G (at 61)
 };
 /* ========================================================= */
 
@@ -132,7 +126,7 @@ function momentSlide(m, acc, song) {
 }
 
 /* ---------- slides ---------- */
-const MOMENT_SONGS = [SONG.hddba, SONG.ddce, SONG.die, SONG.blind, SONG.eyes];
+const MOMENT_SONGS = [SONG.dltad, SONG.feel, SONG.kyetya, SONG.blind, SONG.eyes];
 const MOMENT_ACC = [C.blush, C.butter, C.blush, '#8fb0ff', C.butter];
 
 const SLIDES = [
@@ -144,9 +138,9 @@ const SLIDES = [
       <div class="disp d1 r" style="margin-top:10px">${esc(DATA.cover.title)}</div>
       <div class="serif r" style="font-size:20px;margin-top:12px">${esc(DATA.cover.sub)}</div>
       <button class="cta r" id="start">Mở quà</button>
-      <div class="cover-tape"><span>${('HAPPY 26TH · NGÂN MILLO · WRAPPED 2026 · ').repeat(6)}</span></div>`,
+      <div class="cover-tape"><span>${('HAPPY 25TH · NGÂN MILLO · WRAPPED 2026 · ').repeat(6)}</span></div>`,
   },
-  { // birthday 26
+  { // birthday
     theme: 't-cream', acc: C.cherry, dur: 9000, song: SONG.tayto,
     bg: () => orbs([C.blush, 20, 45, 120], [C.butter + 'cc', -40, -20, 100, true]),
     html: () => `
@@ -156,7 +150,7 @@ const SLIDES = [
     onIn: () => setTimeout(() => burst(180), 900),
   },
   { // fireworks
-    theme: 't-night', acc: C.butter, dur: 11000, song: SONG.dltad, cls: 'bottom',
+    theme: 't-night', acc: C.butter, dur: 11000, song: SONG.tears, cls: 'bottom',
     html: () => `
       <div class="disp d2 r">${esc(DATA.recap.title)}</div>
       <div class="serif acc r" style="font-size:22px;margin-top:10px">${esc(DATA.recap.sub)}</div>`,
@@ -164,7 +158,7 @@ const SLIDES = [
   },
   ...DATA.moments.map((m, i) => momentSlide(m, MOMENT_ACC[i % MOMENT_ACC.length], MOMENT_SONGS[i % MOMENT_SONGS.length])),
   { // minutes
-    theme: 't-blush', acc: C.cherry, dur: 10000, song: SONG.tears, cls: 'minutes',
+    theme: 't-blush', acc: C.cherry, dur: 10000, song: SONG.oot, cls: 'minutes',
     bg: () => orbs([C.cream, 40, 55, 110], [C.cherry + '55', -45, -30, 110, true]),
     html: () => `
       <div class="disp num r count">0</div>
@@ -177,36 +171,23 @@ const SLIDES = [
     theme: 't-night', acc: C.butter, dur: 0, song: SONG.starboy,
     bg: () => orbs(['#2a3ad0aa', -30, 50, 130], [C.cherry + '88', 40, -20, 100, true]),
     html: () => `
-      <div class="label acc r" style="text-align:center">Top Artist 2026</div>
+      <div class="label acc r" style="text-align:center">${esc(DATA.card.label)}</div>
       <div class="card-wrap pop int">
         <div class="tcard">
           <div class="foil"></div>
           <div class="top"><span>WRAPPED '26</span><span class="rank">${esc(DATA.card.rank)} ARTIST</span></div>
           <div class="photo"><img src="${esc(DATA.card.photo)}" alt=""></div>
-          <div class="nm">${esc(DATA.name)}</div>
+          <div class="nm">${esc(DATA.card.name)}</div>
           <div class="stats">
-            <div><small>Top Fan</small><b>${esc(DATA.card.topFan)}</b></div>
-            <div><small>Level</small><b>${DATA.age}</b></div>
+            ${DATA.card.stats.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}
           </div>
         </div>
       </div>
       <div class="why serif r">${esc(DATA.card.line)}</div>`,
     onIn: el => holoCard(el.querySelector('.tcard')),
   },
-  { // time machine
-    theme: 't-butter', acc: C.cherry, dur: 9000, song: SONG.oot,
-    bg: () => orbs([C.cream, 30, 50, 110], [C.blush + 'aa', -40, -25, 100, true]),
-    html: () => `
-      <div class="label r">Time Machine</div>
-      <div class="tm">
-        ${DATA.timeMachine.map((t, i, a) => `
-          <div class="yr ${i === a.length - 1 ? 'now' : ''}" style="animation-delay:${0.6 + i * 0.5}s">
-            <div class="y">${t.year}</div><div class="w">${esc(t.word)}</div>
-          </div>`).join('')}
-      </div>`,
-  },
   { // birthday receipt
-    theme: 't-cherry', acc: C.cream, dur: 0, song: SONG.feel,
+    theme: 't-cherry', acc: C.cream, dur: 0, song: SONG.ddce,
     bg: () => orbs([C.wine, -30, 50, 130], [C.blush + '88', 40, -25, 100, true]),
     html: () => {
       const R = DATA.receipt, d = new Date().toLocaleDateString('vi-VN');
@@ -230,7 +211,7 @@ const SLIDES = [
     onIn: () => setTimeout(() => burst(160), 700),
   },
   { // wishlist 2027 — album back cover
-    theme: 't-cream', acc: C.cherry, dur: 0, song: SONG.cfmf,
+    theme: 't-cream', acc: C.cherry, dur: 0, song: SONG.die,
     html: () => {
       const W = DATA.wishlist;
       const rows = [...W.tracks.map((t, i) => [String(i + 1).padStart(2, '0'), ...t, '']), ['★', ...W.bonus, 'bonus']];
@@ -246,7 +227,7 @@ const SLIDES = [
     },
   },
   { // the question
-    theme: 't-wine', acc: C.blush, dur: 0, song: SONG.kyetya, cls: 'ask',
+    theme: 't-wine', acc: C.blush, dur: 0, song: SONG.hddba, cls: 'ask',
     bg: () => orbs([C.cherry + 'aa', -30, 55, 130], [C.blush + '55', 35, -25, 100, true]),
     html: () => `
       <div class="serif r" style="font-size:22px;line-height:1.25">${esc(DATA.question.lead)}</div>
@@ -309,6 +290,7 @@ function render(i) {
     bars[idx].classList.add('wait');
   }
   if (s.song) Music.play(s.song);
+  const nx = SLIDES[idx + 1]; if (nx && nx.song) Music.preload(nx.song);
   s.onIn && s.onIn(el);
   bindButtons(el);
 }
@@ -328,7 +310,7 @@ function bindButtons(el) {
 const INTERACTIVE = 'button, .int, a, textarea, input';
 let holdT = null, held = false, downOK = false;
 app.addEventListener('pointerdown', e => {
-  downOK = !(idx === 0 || e.target.closest(INTERACTIVE) || e.target.closest('#player'));
+  downOK = !(idx === 0 || e.target.closest(INTERACTIVE));
   if (!downOK) return;
   held = false;
   holdT = setTimeout(() => { held = true; pause(); }, 220);
@@ -501,47 +483,23 @@ function tick() {
   if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
 }
 
-/* ---------- music: one Spotify embed, a song per slide ---------- */
+/* ---------- music: one <audio>, a 30s highlight clip per slide (looped) ---------- */
+// Dùng lại đúng một thẻ audio: sau lần chạm "Mở quà", iOS cho phép đổi bài mà không cần chạm thêm.
 const Music = (() => {
-  const box = document.getElementById('player');
-  let ctrl = null, cur = null, want = null, on = true, playT = null, paused = true, seekFor = null, lastSeek = 0, tries = 0;
-  const s = document.createElement('script');
-  s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true;
-  document.head.appendChild(s);
-  window.onSpotifyIframeApiReady = api => {
-    const first = want || SONG.tayto;
-    api.createController(document.getElementById('spot'), { uri: first.uri, width: '100%', height: 80 }, c => {
-      ctrl = c; cur = first.uri; seekFor = first; tries = 0;
-      c.addListener('playback_update', e => {
-        const d = e.data;
-        paused = d.isPaused;
-        // jump to the highlight once the track is actually playing (full track only; previews are 30s)
-        if (seekFor && !d.isPaused && !d.isBuffering && d.duration > 0 && (!d.playingURI || d.playingURI === seekFor.uri)) {
-          if (d.duration <= 35000 || !seekFor.at || d.position >= seekFor.at * 1000 - 3000 || tries >= 6) seekFor = null;
-          else if (Date.now() - lastSeek > 1000) { lastSeek = Date.now(); tries++; c.seek(seekFor.at); }
-        }
-      });
-      c.addListener('ready', () => { if (want && on) { if (want.uri !== cur) load(want); if (paused) kickPlay(); } });
-    });
-  };
-  function load(song) { cur = song.uri; seekFor = song; tries = 0; lastSeek = Date.now(); ctrl.loadUri(song.uri); }
-  function kickPlay() {
-    if (!ctrl || !on) return;
-    ctrl.play();
-    clearTimeout(playT); playT = setTimeout(() => { if (on && paused) ctrl.play(); }, 1200); // loadUri can swallow the first play
-  }
+  const au = new Audio();
+  au.loop = true; au.preload = 'auto';
+  const pre = new Audio(); pre.preload = 'auto';
+  let on = true, cur = null;
+  const tryPlay = () => { if (on && cur) au.play().catch(() => {}); };
+  // mở thẳng ?s=N thì trình duyệt chặn tự phát: lần chạm đầu tiên sẽ bật nhạc
+  addEventListener('pointerdown', () => { if (on && cur && au.paused) tryPlay(); }, { capture: true });
   return {
     play(song) {
-      want = song; box.classList.add('show');
-      if (!ctrl) return;
-      if (song.uri !== cur) load(song);
-      kickPlay();
+      if (song.src !== cur) { cur = song.src; au.src = song.src; au.currentTime = 0; }
+      tryPlay();
     },
-    toggle() {
-      on = !on;
-      if (ctrl) on ? ctrl.resume() : ctrl.pause();
-      return on;
-    },
+    preload(song) { if (song && song.src !== cur && !pre.src.endsWith(song.src)) pre.src = song.src; },
+    toggle() { on = !on; on ? tryPlay() : au.pause(); return on; },
   };
 })();
 document.getElementById('mute').onclick = e => { e.stopPropagation(); e.currentTarget.textContent = Music.toggle() ? '🔊' : '🔇'; };

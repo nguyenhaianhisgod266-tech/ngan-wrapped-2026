@@ -21,7 +21,7 @@ const DATA = {
 
   // Khoảnh khắc (ảnh từ IG @ngn.millo). Nhiều ảnh thì tự chuyển. song = bài phát ở slide đó.
   moments: [
-    { when: '12 / 2025', stamp: "'25 12 08", label: 'CHAPTER 24',       song: 'ddce',    imgs: ['25-12-08-01', '25-12-08-04', '25-12-08-08'] },
+    { when: '12 / 2025', stamp: "'25 12 08", label: 'CHAPTER 24',       song: 'hddba',   imgs: ['25-12-08-01', '25-12-08-04', '25-12-08-08'] },
     { when: '02 / 2026', stamp: "'26 02 04", label: 'RED AFFAIR',       song: 'tears',   imgs: ['26-02-04-01', '26-02-04-03', '26-02-04-05'] },
     { when: '02 / 2026', stamp: "'26 02 17", label: 'TẾT IN BLOOM',     song: 'dltad',   imgs: ['26-02-17-01', '26-02-17-03', '26-02-17-06'] },
     { when: '03 / 2026', stamp: "'26 03 06", label: 'AFTER HOURS',      song: 'die',     imgs: ['26-03-06-01', '26-03-06-03', '26-03-06-06'] },
@@ -219,7 +219,7 @@ const SLIDES = [
     },
   },
   { // birthday receipt
-    theme: 't-cherry', acc: C.cream, dur: 0, song: SONG.ddce,
+    theme: 't-cherry', acc: C.cream, dur: 0, song: SONG.kyetya,
     bg: () => orbs([C.wine, -30, 50, 130], [C.blush + '88', 40, -25, 100, true]),
     html: () => {
       const R = DATA.receipt, d = new Date().toLocaleDateString('vi-VN');
@@ -279,7 +279,7 @@ const SLIDES = [
     onIn: () => { setTimeout(() => burst(200), 600); fireworks(120000); },
   },
   { // the question
-    theme: 't-wine', acc: C.blush, dur: 0, song: SONG.hddba, cls: 'ask',
+    theme: 't-wine', acc: C.blush, dur: 0, song: SONG.ddce, cls: 'ask',
     bg: () => orbs([C.cherry + 'aa', -30, 55, 130], [C.blush + '55', 35, -25, 100, true]),
     html: () => `
       <div class="serif r" style="font-size:22px;line-height:1.25">${esc(DATA.question.lead)}</div>
